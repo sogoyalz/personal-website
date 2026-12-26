@@ -12,7 +12,7 @@ export default function ExperiencePreview() {
   return (
     <section data-field="wave" className="py-28 max-sm:py-20" aria-labelledby="experience-heading">
       <div className="wrap">
-        <SectionHeader label="(03) Experience" titleId="experience-heading" title={<>Where my<br /><em>hours</em> go</>} sub="Teaching, research, and mentorship at Texas Tech." />
+        <SectionHeader label="(03) Experience" titleId="experience-heading" title={<>Teaching &amp;<br /><em>research</em></>} sub="Current and recent roles at Texas Tech University." />
         <div className="mt-16"><EntryList entries={entries} /></div>
         <Link to="/journey" className="btn-outline mt-10">Full journey →</Link>
       </div>

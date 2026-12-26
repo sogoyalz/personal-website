@@ -24,7 +24,7 @@ export default function WorkCarousel() {
   return (
     <section className="py-28 max-sm:py-20" aria-labelledby="work-heading">
       <div className="wrap">
-        <SectionHeader label="(02) Selected work" titleId="work-heading" title={<>Things <em>I’ve</em> made</>}>
+        <SectionHeader label="(02) Work" titleId="work-heading" title={<>Selected <em>projects</em></>}>
           <div className="flex items-center gap-2">
             <button type="button" onClick={() => step(-1)} disabled={edge === 'start'} aria-label="Previous project" className="btn-outline !w-12 !px-0"><FiArrowLeft size={16} /></button>
             <button type="button" onClick={() => step(1)} disabled={edge === 'end'} aria-label="Next project" className="btn-outline !w-12 !px-0"><FiArrowRight size={16} /></button>

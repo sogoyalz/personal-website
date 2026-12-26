@@ -1,7 +1,6 @@
 import { about } from '../data/content'
 import SectionHeader from './ui/SectionHeader'
 import Reveal from './ui/Reveal'
-import { Critter } from './LittleFriends'
 
 const toolsets = [
   { label: 'Engineering', tools: about.devTools },
@@ -12,21 +11,10 @@ export default function About() {
   return (
     <section className="py-24">
       <div className="wrap">
-        <SectionHeader as="h1" label="About" title={<>Usually <em>curious</em></>} />
+        <SectionHeader as="h1" label="Profile" title={<>About <em>me</em></>} />
 
-        <div className="mt-20 grid grid-cols-[1fr_1.7fr] items-start gap-16 max-lg:grid-cols-1">
-          <Reveal className="relative w-full max-w-[420px]">
-            <div className="aspect-[4/5] overflow-hidden rounded-[18px] border border-line">
-              <img
-                src={`${import.meta.env.BASE_URL}images/sourav.png`}
-                alt="Sourav Goyal"
-                className="h-full w-full object-cover object-top grayscale transition-all duration-500 hover:grayscale-0"
-              />
-            </div>
-            <div className="paper portrait-cat !rounded-2xl p-2" aria-hidden="true"><Critter kind="cat" /></div>
-          </Reveal>
-
-          <div>
+        <div className="mt-16 grid grid-cols-[1fr_3fr] gap-x-8 max-lg:grid-cols-1">
+          <div className="max-w-[860px] lg:col-start-2">
             {about.bio.map((paragraph, i) => (
               <Reveal
                 key={i}

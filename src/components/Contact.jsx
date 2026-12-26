@@ -7,7 +7,7 @@ export default function Contact({ as: Tag = 'h2', label = 'Contact' }) {
       <Reveal className="wrap" y={30} duration={0.7}>
         <span className="label-micro">{label}</span>
         <Tag className="display mt-8 text-[clamp(2.3rem,12vw,10rem)]">
-          Let’s build<br />something<br /><em className="text-accent">curious.</em>
+          Let’s work<br /><em className="text-accent">together.</em>
         </Tag>
         <div className="mt-16 flex flex-wrap items-end justify-between gap-x-12 gap-y-10">
           <div>

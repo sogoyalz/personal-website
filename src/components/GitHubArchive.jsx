@@ -19,11 +19,11 @@ export default function GitHubArchive() {
 
   return <section className="py-24" aria-labelledby="github-heading">
     <div className="wrap">
-      <span className="label-micro">The rest of the workshop</span>
+      <span className="label-micro">Open source</span>
       <div className="mt-4 flex flex-wrap items-end justify-between gap-5">
         <div>
           <h2 id="github-heading" className="display text-[clamp(2.4rem,6vw,5rem)]">On <em>GitHub</em></h2>
-          <p className="mt-4 text-body text-sm leading-7 max-w-[640px]">Projects, experiments, coursework, and forks. There’s a little bit of everything here.</p>
+          <p className="mt-4 text-body text-sm leading-7 max-w-[640px]">Public repositories, including personal projects, coursework, and forks.</p>
         </div>
         <a href={github.profileUrl} target="_blank" rel="noreferrer" className="btn-outline"><FiGithub /> @sogoyalz <FiArrowUpRight /></a>
       </div>
@@ -53,7 +53,7 @@ export default function GitHubArchive() {
       </div>
       {repositories.length === 0 && <p className="py-12 text-body text-center">No repositories match. Try another name or filter.</p>}
       <div className="mt-20">
-        <span className="label-micro">Working with others</span>
+        <span className="label-micro">Collaboration</span>
         <h2 className="display mt-4 text-[clamp(2rem,4.6vw,3.8rem)]">Merged <em>contributions</em></h2>
         <p className="mt-4 text-sm text-body">Changes contributed to other repositories, with the pull requests behind them.</p>
         <div className="mt-7 divide-y divide-line border-y border-line">

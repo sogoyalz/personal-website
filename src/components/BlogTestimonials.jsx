@@ -12,7 +12,7 @@ export default function BlogTestimonials() {
     <>
       <section className="py-24">
         <div className="wrap">
-          <SectionHeader as="h1" label="Writing" title={<>Notes &amp; <em>stories</em></>} />
+          <SectionHeader as="h1" label="Writing" title={<>Articles &amp; <em>notes</em></>} />
           <div className="mt-16"><EntryList entries={entries} /></div>
         </div>
       </section>

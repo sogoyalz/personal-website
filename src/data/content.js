@@ -27,7 +27,7 @@ export const heroFacts = [
 
 // Homepage statement. Words wrapped in *asterisks* are set in serif italic.
 export const statement =
-  'I build tools for the things I’m *curious* about: how software *connects*, what our feeds *repeat*, and what to *watch* next.'
+  'I’m a computer science student building *reliable* software: trading *systems*, developer *tools*, and full-stack web *applications*.'
 
 // Homepage recognition list.
 export const recognition = [
@@ -48,7 +48,7 @@ export const about = {
   bio: [
     "I'm Sourav Goyal, a junior Computer Science student at Texas Tech University's Whitacre College of Engineering, with minors in Artificial Intelligence and Mathematics. I'm a first-generation and Honors College student, and I was the undergraduate grader for CS 2413 — Data Structures in Fall 2026.",
     "My recent projects include TickTangle, which replays an order book to explain late quotes; ThinkTrace, a place to practise technical interviews out loud; and Faultline, which tests trading bots against exchange failures. I work across TypeScript, React, Python, FastAPI, and C++, with an interest in the details that make a tool trustworthy.",
-    "I also contribute to open source, from Juno’s frontend to Python utilities and community websites. Away from the editor, I like movies and writing poetry. Sometimes the best debugging strategy is doing absolutely nothing for a bit.",
+    "I also contribute to open source, from Juno’s frontend to Python utilities and community websites. Away from the editor, I like movies and writing poetry.",
     "I'm currently seeking a Summer 2027 software engineering internship where I can contribute to a real development team while continuing to grow as an engineer.",
   ],
   facts: [
@@ -248,7 +248,7 @@ export const projects = [
     tag: 'Web Dev',
     emoji: '💻',
     desc:
-      'This little corner of the internet: big type, a particle field that reshapes itself as you scroll, and an interactive crew of a cat, a frog, a dog, and a snail. Built with React, Vite, Tailwind, and Framer Motion.',
+      'This website: a responsive React portfolio with a scroll-driven particle background, light and dark themes, and its own page file for each route. Built with React, Vite, Tailwind, and Framer Motion.',
     tech: ['React', 'Vite', 'Framer Motion', 'Tailwind'],
     link: 'https://sogoyalz.github.io/personal-website/',
     github: 'https://github.com/sogoyalz/personal-website',
@@ -391,7 +391,6 @@ export const posts = [
 export const experience = {
   quote:
     "As a co-founder of Probe, I helped reimagine what a browser could be for developers — not just for browsing, but for creating. We set out to combine native developer-first tools, AI-assisted debugging, and deep workflow integrations into a genuine productivity engine. During my time there I shipped the marketing site and documentation and launched our early-access program. I left in February 2026; the company has since been renamed Trace.",
-  logo: 'images/sourav.png', // TODO: swap for a real logo in public/images/
   name: 'Probe (now Trace)',
   role: 'Co-Founder · Sep 2025 – Feb 2026',
 }

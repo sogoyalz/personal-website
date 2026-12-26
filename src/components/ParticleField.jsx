@@ -80,7 +80,8 @@ export default function ParticleField() {
     const styles = getComputedStyle(document.documentElement)
     const base = styles.getPropertyValue('--color-fg').trim()
     const accent = styles.getPropertyValue('--color-accent').trim()
-    const strength = theme === 'dark' ? 1 : 0.8
+    // Inner pages are mostly text, so the backdrop stays quieter there.
+    const strength = (theme === 'dark' ? 1 : 0.8) * (pathname === '/' ? 1 : 0.4)
 
     let width, height, particles, frame
     let last = 0

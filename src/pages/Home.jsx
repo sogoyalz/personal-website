@@ -15,7 +15,7 @@ export default function Home() {
       <WorkCarousel />
       <ExperiencePreview />
       <TechMarquee />
-      <SkillsBento label="(04) Skills" />
+      <SkillsBento label="(04) Expertise" />
       <Recognition />
       <Contact label="(06) Contact" />
     </>
