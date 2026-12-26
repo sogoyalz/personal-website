@@ -6,7 +6,6 @@ export const socials = [
   { id: 'linkedin', label: 'LinkedIn', href: 'https://www.linkedin.com/in/sogoyalz/' },
   { id: 'instagram', label: 'Instagram', href: 'https://www.instagram.com/sogoyal_/' },
   { id: 'twitter', label: 'Twitter', href: 'https://x.com/souravbhagat_4' },
-  { id: 'youtube', label: 'YouTube', href: 'https://www.youtube.com/@souravbhagatzq/videos' },
 ]
 
 export const email = 'sourav00goyal@gmail.com'
@@ -128,6 +127,7 @@ export const projects = [
     tag: 'Trading Systems',
     emoji: '⏱️',
     short: 'Replays an exchange order book and traces a late quote back to the work that delayed it.',
+    result: 'In one example, sharing a queue makes a quote 2 ns late. With its own queue, it is 2 ns early.',
     desc: 'An order book replay engine for Nasdaq ITCH 5.0 messages. It compares shared and separate processing queues to show when one instrument’s updates made another’s quote late. The browser demo runs on synthetic sessions.',
     tech: ['C++20', 'Multithreading', 'Python', 'JavaScript'],
     link: 'https://ticktangle.vercel.app/',
@@ -140,6 +140,7 @@ export const projects = [
     tag: 'Hackathon',
     emoji: '🕸️',
     short: 'Shows which npm packages an attacker could reach after compromising just one of them.',
+    result: 'In the demo data, body-parser exposes 1 package through dependencies, but 36 once shared publish rights are counted.',
     desc: 'Maps npm dependencies and shared maintainer publish rights in HydraDB to show which packages a compromise could reach. Built for Hack Hydra 2026, Track 2A. The browser demo explores a recorded graph snapshot.',
     tech: ['JavaScript', 'HydraDB', 'Graph Traversal', 'npm'],
     link: 'https://sogoyalz.github.io/hydra-blast-radius/',
@@ -152,6 +153,7 @@ export const projects = [
     tag: 'Full Stack',
     emoji: '🎙️',
     short: 'Interview practice that replays what you said, wrote, and tested on a single timeline.',
+    result: 'You see what a good answer covers only after you have given your own.',
     desc: 'Technical interview practice that trains the part most coding sites skip: explaining your thinking out loud. Solve in the browser, then replay what you said, wrote, and tested on one timeline. In development; runs locally for now.',
     tech: ['React', 'TypeScript', 'FastAPI', 'PostgreSQL'],
     link: null,
@@ -163,6 +165,7 @@ export const projects = [
     tag: 'Developer Tool',
     emoji: '⚡',
     short: 'Breaks a fake exchange on purpose to prove whether a trading bot can cope.',
+    result: 'In the lost-reply test, the naive sample bot places duplicate orders. The careful one passes every check.',
     desc: 'Correctness testing for trading bots. Runs a bot against a local fake exchange, injects repeatable failures such as lost acknowledgements and frozen prices, and points to the exact events behind each failed check.',
     tech: ['TypeScript', 'Node.js', 'WebSockets', 'Fault Injection'],
     link: null,
@@ -174,6 +177,7 @@ export const projects = [
     tag: 'Browser Extension',
     emoji: '🌱',
     short: 'Counts the Reels you watch and steps in at a limit you choose. Nothing leaves your device.',
+    result: 'A Reel counts after 250 ms of focused time, and the clock stops when you walk away.',
     desc: 'A Chrome extension that counts the Instagram Reels you watch and reminds you at a limit you choose. It also guesses topics from captions and hashtags. Everything stays on your device, with no server or telemetry.',
     tech: ['TypeScript', 'React', 'Chrome MV3', 'IndexedDB'],
     link: null,
@@ -185,6 +189,7 @@ export const projects = [
     tag: 'Full Stack',
     emoji: '📈',
     short: 'Live crypto market data and real order handling on a sandbox exchange, with test funds only.',
+    result: 'Prices stream live from Gemini to the browser, and switch to polling if the stream drops.',
     desc: 'A crypto trading platform with live market data, order book depth, and orders placed on Gemini’s sandbox exchange. Test funds only, never real money. The free host sleeps, so the first load can take a minute.',
     tech: ['React', 'TypeScript', 'Express', 'MongoDB'],
     link: 'https://bluechip-hn6y.onrender.com/',
@@ -226,7 +231,7 @@ export const timeline = [
     date: 'Sep 2025 — Feb 2026',
     title: 'Co-Founder',
     org: 'Probe (now Trace)',
-    desc: 'Co-founded Probe, a developer-first browser with native dev tools, AI-assisted debugging, and deep workflow integrations. Shipped the live website and opened early access before departing in February 2026; the company has since been renamed Trace.',
+    desc: 'Co-founded Probe, a developer-first browser with native dev tools, AI-assisted debugging, and deep workflow integrations. Shipped its marketing site and documentation, and launched the early-access program. Left in February 2026; the company has since been renamed Trace.',
     tags: ['Startup', 'Product', 'AI', 'Web'],
   },
   {
@@ -260,6 +265,7 @@ export const timeline = [
   },
 ]
 
+// Drafts. The Blog page stays unrouted until these can be opened and read.
 export const posts = [
   {
     id: 1,
@@ -295,14 +301,6 @@ export const posts = [
     featured: false,
   },
 ]
-
-// Work-experience highlight — former Co-Founder at Probe (now Trace).
-export const experience = {
-  quote:
-    "As a co-founder of Probe, I helped reimagine what a browser could be for developers — not just for browsing, but for creating. We set out to combine native developer-first tools, AI-assisted debugging, and deep workflow integrations into a genuine productivity engine. During my time there I shipped the marketing site and documentation and launched our early-access program. I left in February 2026; the company has since been renamed Trace.",
-  name: 'Probe (now Trace)',
-  role: 'Co-Founder · Sep 2025 – Feb 2026',
-}
 
 // Poetry — a personal hobby section.
 export const poetry = {
@@ -583,6 +581,5 @@ export const navLinks = [
   { to: 'skills', label: 'Skills' },
   { to: 'projects', label: 'Projects' },
   { to: 'journey', label: 'Journey' },
-  { to: 'blog', label: 'Blog' },
   { to: 'contact', label: 'Contact' },
 ]

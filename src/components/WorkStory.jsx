@@ -52,6 +52,7 @@ function PinnedWork() {
             <p className="label-micro !text-accent">{project.tag}</p>
             <h3 className="display mt-3 text-[clamp(1.6rem,5vw,4.6rem)] lg:mt-5">{project.title}</h3>
             <p className="mt-3 max-w-[46ch] text-[clamp(0.95rem,1.25vw,1.15rem)] leading-relaxed text-body lg:mt-7">{project.short}</p>
+            <p className="mt-3 max-w-[46ch] border-l-2 border-accent pl-4 text-[clamp(0.9rem,1.15vw,1.05rem)] leading-relaxed lg:mt-5 [@media(max-height:720px)]:hidden">{project.result}</p>
             <div className="mt-6 flex flex-wrap gap-1.5 max-lg:hidden">
               {project.tech.map((tech) => <span key={tech} className="chip">{tech}</span>)}
             </div>

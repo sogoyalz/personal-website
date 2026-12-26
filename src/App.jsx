@@ -14,7 +14,6 @@ const AboutPage = lazy(() => import('./pages/AboutPage'))
 const SkillsPage = lazy(() => import('./pages/SkillsPage'))
 const ProjectsPage = lazy(() => import('./pages/ProjectsPage'))
 const JourneyPage = lazy(() => import('./pages/JourneyPage'))
-const BlogPage = lazy(() => import('./pages/BlogPage'))
 const ContactPage = lazy(() => import('./pages/ContactPage'))
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage'))
 
@@ -39,7 +38,6 @@ export default function App() {
             <Route path="/skills" element={<SkillsPage />} />
             <Route path="/projects" element={<ProjectsPage />} />
             <Route path="/journey" element={<JourneyPage />} />
-            <Route path="/blog" element={<BlogPage />} />
             <Route path="/contact" element={<ContactPage />} />
             <Route path="*" element={<NotFoundPage />} />
           </Routes>

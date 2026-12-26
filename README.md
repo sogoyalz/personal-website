@@ -13,7 +13,7 @@ npm install
 npm run dev
 ```
 
-The site runs at `http://localhost:5173` by default. The current app routes are Home, About, Skills, Projects, Journey, Blog, and Contact. Poetry remains in the source for later work but is not linked or routed.
+The site runs at `http://localhost:5173` by default. The current app routes are Home, About, Skills, Projects, Journey, and Contact. Blog and Poetry remain in the source for later work but are not linked or routed.
 
 ## Quality checks
 

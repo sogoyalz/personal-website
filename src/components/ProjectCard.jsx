@@ -16,6 +16,7 @@ export default function ProjectCard({ project, index }) {
         <h3 className="display text-[1.75rem] !leading-none !tracking-[-0.035em]">{project.title}</h3>
         <p className="label-micro mt-4 !text-accent">{project.tag}</p>
         <p className="mt-3 text-[0.95rem] leading-relaxed text-body">{project.desc}</p>
+        <p className="mt-4 border-l-2 border-accent pl-4 text-[0.95rem] leading-relaxed">{project.result}</p>
         <div className="mb-8 mt-5 flex flex-wrap gap-1.5">
           {project.tech.map((tech) => <span key={tech} className="chip">{tech}</span>)}
         </div>

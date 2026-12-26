@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { navLinks, projects, timeline } from '../src/data/content.js'
 import { scenes } from '../src/data/scenes.js'
 
-const activeRoutes = new Set(['about', 'skills', 'projects', 'journey', 'blog', 'contact'])
+const activeRoutes = new Set(['about', 'skills', 'projects', 'journey', 'contact'])
 
 test('navigation points only to unique active routes', () => {
   const destinations = navLinks.map(({ to }) => to)
@@ -11,6 +11,7 @@ test('navigation points only to unique active routes', () => {
   assert.equal(new Set(destinations).size, destinations.length)
   assert.deepEqual(new Set(destinations), activeRoutes)
   assert.equal(destinations.includes('poetry'), false)
+  assert.equal(destinations.includes('blog'), false)
 })
 
 test('projects have stable unique IDs and usable metadata', () => {
@@ -40,6 +41,7 @@ test('featured experience cards include concise summaries', () => {
 test('every selected project has a homepage line and a scene', () => {
   for (const project of projects) {
     assert.ok(project.short?.trim(), `${project.id} needs a short description`)
+    assert.ok(project.result?.trim(), `${project.id} needs a result`)
     assert.equal(typeof scenes[project.id], 'function', `${project.id} needs a scene`)
   }
 })
