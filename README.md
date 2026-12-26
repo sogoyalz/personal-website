@@ -34,4 +34,4 @@ Pushes to `main` deploy automatically to GitHub Pages. Set the production origin
 SITE_URL=https://example.com npm run build
 ```
 
-You can also set `VITE_SITE_URL` in a local `.env` file using `.env.example` as a template. Configure the static host to rewrite unknown paths to `index.html` so direct visits to React routes work. Add the final résumé as `public/resume.pdf` before deployment; the navigation already links to that path.
+You can also set `VITE_SITE_URL` in a local `.env` file using `.env.example` as a template. The build writes one HTML file per route (for example `about.html`) with its own title and description, so direct visits work on hosts that serve `/about` from `about.html`, as GitHub Pages does. New routes need an entry in `src/data/pages.js`. Add the final résumé as `public/resume.pdf` before deployment; the navigation already links to that path.

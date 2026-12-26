@@ -1,6 +1,7 @@
 import { writeFile } from 'node:fs/promises'
+import { pages } from '../src/data/pages.js'
 
-const routes = ['/', '/about', '/skills', '/projects', '/journey', '/blog', '/contact']
+const routes = Object.keys(pages)
 const configuredUrl = process.env.SITE_URL || process.env.VITE_SITE_URL
 
 if (!configuredUrl) {
