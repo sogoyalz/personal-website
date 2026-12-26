@@ -3,7 +3,7 @@ import { useLocation } from 'react-router-dom'
 import { useTheme } from '../context/ThemeContext'
 
 // Fixed particle backdrop. A section can claim it with data-field="graph",
-// "wave" or "spiral"; the particles drift into that shape while the section
+// "wave", "sphere" or "spiral"; the particles drift into that shape while the section
 // crosses the middle of the screen, and back to open space otherwise.
 
 const TAU = Math.PI * 2
@@ -57,6 +57,7 @@ function makeParticles(count) {
       field: [between(-1.1, 1.1), between(-1.1, 1.1)],
       wave: [between(-1.15, 1.15), between(-1, 1)],
       graph,
+      sphere: [between(0, TAU), Math.acos(between(-1, 1))],
       spiral: [Math.cos(twist) * reach * 1.15, Math.sin(twist) * reach * 0.62],
       x: null,
       y: null,
@@ -80,8 +81,9 @@ export default function ParticleField() {
     const styles = getComputedStyle(document.documentElement)
     const base = styles.getPropertyValue('--color-fg').trim()
     const accent = styles.getPropertyValue('--color-accent').trim()
-    // Inner pages are mostly text, so the backdrop stays quieter there.
-    const strength = (theme === 'dark' ? 1 : 0.8) * (pathname === '/' ? 1 : 0.4)
+    // Inner pages are mostly text, and phones put text over most of the
+    // field, so the backdrop stays quieter there.
+    const strength = (theme === 'dark' ? 1 : 0.8) * (pathname === '/' ? 1 : 0.4) * (window.innerWidth < 700 ? 0.55 : 1)
 
     let width, height, particles, frame
     let last = 0
@@ -108,6 +110,14 @@ export default function ParticleField() {
         const drift = v - (window.scrollY / height) * (0.08 + p.depth * 0.3)
         const wrapped = ((((drift + 1.1) % 2.2) + 2.2) % 2.2) - 1.1
         return [width / 2 + u * width * 0.5, height / 2 + wrapped * height * 0.5]
+      }
+      if (shape === 'sphere') {
+        // u is longitude, v is latitude; the ball turns slowly.
+        const radius = Math.min(width, height) * 0.44
+        return [
+          width / 2 + Math.sin(v) * Math.cos(u + time * 0.15) * radius,
+          height / 2 + Math.cos(v) * radius,
+        ]
       }
       const turn = time * (shape === 'spiral' ? 0.05 : 0.02)
       const scale = Math.max(width, height) * (shape === 'spiral' ? 0.5 : 0.42)

@@ -1,6 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { navLinks, projects, timeline } from '../src/data/content.js'
+import { scenes } from '../src/data/scenes.js'
 
 const activeRoutes = new Set(['about', 'skills', 'projects', 'journey', 'blog', 'contact'])
 
@@ -33,5 +34,12 @@ test('featured experience cards include concise summaries', () => {
   assert.ok(featured.length > 0)
   for (const item of featured) {
     assert.ok(item.summary?.trim(), `${item.title} needs a featured summary`)
+  }
+})
+
+test('every selected project has a homepage line and a scene', () => {
+  for (const project of projects) {
+    assert.ok(project.short?.trim(), `${project.id} needs a short description`)
+    assert.equal(typeof scenes[project.id], 'function', `${project.id} needs a scene`)
   }
 })

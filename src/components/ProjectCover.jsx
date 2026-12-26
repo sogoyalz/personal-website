@@ -49,19 +49,11 @@ const motifs = {
 
 const byProject = {
   ticktangle: 'contour',
+  'hydra-blast-radius': 'graph',
   thinktrace: 'overlap',
   faultline: 'horizon',
-  'chapter-desk': 'feed',
-  bluechip: 'contour',
-  'hydra-blast-radius': 'graph',
   doomscroll: 'feed',
-  reeltogether: 'overlap',
-  1: 'horizon',
-  2: 'contour',
-  3: 'graph',
-  4: 'horizon',
-  'movie-pulse': 'feed',
-  air: 'contour',
+  bluechip: 'contour',
 }
 
 export default function ProjectCover({ id }) {

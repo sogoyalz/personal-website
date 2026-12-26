@@ -31,3 +31,4 @@ Public repository metadata is recorded in `src/data/github.json`. This is a date
 - Movie Pulse's repository is no longer public; its card stays without a link.
 - EduHaven is no longer marked as a fork by GitHub, but is still labeled as one here because it is a copy of an upstream project.
 - The merged-contributions list was not rechecked.
+- Later the same day the site was cut to six selected projects, and the full repository list was removed.

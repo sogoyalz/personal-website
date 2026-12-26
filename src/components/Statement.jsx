@@ -23,15 +23,15 @@ function Word({ word, progress, start, end, still }) {
 export default function Statement() {
   const ref = useRef(null)
   const still = useReducedMotion()
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start 0.85', 'end 0.55'] })
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end end'] })
 
   return (
-    <section data-field="graph" className="py-44 max-sm:py-28" aria-label="About">
-      <div className="wrap">
+    <section ref={ref} data-field="graph" className={still ? 'py-28' : 'h-[230svh]'} aria-label="About">
+      <div className={`wrap flex flex-col items-start justify-center ${still ? '' : 'sticky top-0 h-svh'}`}>
         <span className="label-micro">(01) About</span>
-        <p ref={ref} className="mt-10 max-w-[19ch] text-[clamp(2.3rem,6vw,5.6rem)] font-semibold leading-[1.02] tracking-[-0.04em]">
+        <p className="mt-10 max-w-[19ch] text-[clamp(2.3rem,6vw,5.6rem)] font-semibold leading-[1.02] tracking-[-0.04em]">
           {words.map((word, i) => (
-            <Word key={i} word={word} progress={scrollYProgress} start={i / words.length} end={(i + 1) / words.length} still={still} />
+            <Word key={i} word={word} progress={scrollYProgress} start={0.05 + (i / words.length) * 0.75} end={0.05 + ((i + 1) / words.length) * 0.75} still={still} />
           ))}
         </p>
         <Link to="/about" className="btn-outline mt-14">More about me →</Link>

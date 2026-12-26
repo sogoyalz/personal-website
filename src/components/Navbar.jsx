@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { NavLink, Link } from 'react-router-dom'
+import { motion, useScroll } from 'framer-motion'
 import { navLinks } from '../data/content'
 import ThemeToggle from './ThemeToggle'
 
@@ -7,6 +8,7 @@ export default function Navbar() {
   const [open, setOpen] = useState(false)
   const [hidden, setHidden] = useState(false)
   const [scrolled, setScrolled] = useState(false)
+  const { scrollYProgress } = useScroll()
   const menuButtonRef = useRef(null)
 
   useEffect(() => {
@@ -75,6 +77,8 @@ export default function Navbar() {
           </div>
         </nav>
       </header>
+
+      <motion.div aria-hidden="true" style={{ scaleX: scrollYProgress }} className="fixed inset-x-0 top-0 z-[60] h-0.5 origin-left bg-accent" />
 
       {open && (
         <div id="mobile-navigation" className="fixed inset-0 z-40 flex items-center overflow-y-auto bg-surface pt-[72px] lg:hidden">

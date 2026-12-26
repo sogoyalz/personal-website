@@ -1,6 +1,6 @@
 import Hero from '../components/Hero'
 import Statement from '../components/Statement'
-import WorkCarousel from '../components/WorkCarousel'
+import WorkStory from '../components/WorkStory'
 import TechMarquee from '../components/TechMarquee'
 import ExperiencePreview from '../components/ExperiencePreview'
 import SkillsBento from '../components/SkillsBento'
@@ -12,7 +12,7 @@ export default function Home() {
     <>
       <Hero />
       <Statement />
-      <WorkCarousel />
+      <WorkStory />
       <ExperiencePreview />
       <TechMarquee />
       <SkillsBento label="(04) Expertise" />

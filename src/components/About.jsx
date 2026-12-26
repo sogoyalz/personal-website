@@ -1,6 +1,7 @@
 import { about } from '../data/content'
 import SectionHeader from './ui/SectionHeader'
 import Reveal from './ui/Reveal'
+import CountUp from './ui/CountUp'
 
 const toolsets = [
   { label: 'Engineering', tools: about.devTools },
@@ -43,7 +44,7 @@ export default function About() {
           {about.stats.map((stat) => (
             <div key={stat.label} className="flex flex-col-reverse justify-end gap-4 py-9 pr-6">
               <dt className="label-micro">{stat.label}</dt>
-              <dd className="display text-[clamp(2.8rem,6vw,5.4rem)] tabular-nums">{stat.value}</dd>
+              <dd className="display text-[clamp(2.8rem,6vw,5.4rem)] tabular-nums"><CountUp value={stat.value} /></dd>
             </div>
           ))}
         </dl>

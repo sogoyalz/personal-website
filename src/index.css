@@ -216,6 +216,7 @@ body {
   display: inline-block;
   animation: letter-rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
+html[data-intro] .hero-letter { animation-play-state: paused; }
 @keyframes letter-rise {
   from { transform: translateY(105%) rotate(6deg); }
   to { transform: none; }

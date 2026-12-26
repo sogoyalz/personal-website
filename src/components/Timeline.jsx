@@ -23,7 +23,7 @@ export default function Timeline() {
     <>
       <section className="py-24">
         <div className="wrap">
-          <SectionHeader as="h1" label="Experience" title={<>Work<br /><em>experience</em></>} sub="Teaching, research, technical support, and product work." />
+          <SectionHeader as="h1" label="Experience" title={<>Work<br /><em>experience</em></>} sub="Teaching, mentoring, technical support, and product work." />
           <div className="mt-16"><EntryList entries={experience} /></div>
         </div>
       </section>

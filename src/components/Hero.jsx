@@ -1,42 +1,57 @@
+import { useRef } from 'react'
 import { Link } from 'react-router-dom'
+import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
 import { hero, heroFacts } from '../data/content'
 
 const lines = hero.titleAccent.split(' ')
 
+// Scrolling flies the visitor through the name and into the page.
 export default function Hero() {
+  const ref = useRef(null)
+  const still = useReducedMotion()
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end end'] })
+  const scale = useTransform(scrollYProgress, [0, 1], [1, 7])
+  const nameOpacity = useTransform(scrollYProgress, [0.45, 0.95], [1, 0])
+  const edgeOpacity = useTransform(scrollYProgress, [0, 0.25], [1, 0])
+  const edgeVisibility = useTransform(edgeOpacity, (value) => (value === 0 ? 'hidden' : 'visible'))
+  const edge = still ? undefined : { opacity: edgeOpacity, visibility: edgeVisibility }
+
   return (
-    <section className="relative flex min-h-svh flex-col justify-between pb-10 pt-28">
-      <div className="wrap flex flex-wrap justify-between gap-x-8 gap-y-2">
-        <span className="label-micro">{hero.titleRest}</span>
-        <span className="label-micro inline-flex items-center gap-2.5">
-          <span className="h-1.5 w-1.5 rounded-full bg-accent animate-pulse-dot" />
-          Lubbock, Texas
-        </span>
-      </div>
-
-      <h1 aria-label={hero.titleAccent} className="display px-4 py-12 text-center text-[clamp(3rem,19vw,19rem)] !leading-[0.84] !tracking-[-0.055em]">
-        {lines.map((line, row) => (
-          <span key={line} aria-hidden="true" className="hero-line">
-            {[...line].map((letter, i) => (
-              <span key={i} className="hero-letter" style={{ animationDelay: `${0.12 * row + 0.05 * i}s` }}>{letter}</span>
-            ))}
+    <section ref={ref} className={still ? 'relative' : 'relative h-[210svh]'}>
+      {!still && <div data-field="sphere" className="absolute inset-x-0 top-[70svh] h-[90svh]" />}
+      <div className="sticky top-0 flex h-svh min-h-[560px] flex-col justify-between overflow-hidden pb-10 pt-28">
+        <motion.div style={edge} className="wrap flex flex-wrap justify-between gap-x-8 gap-y-2">
+          <span className="label-micro">{hero.titleRest}</span>
+          <span className="label-micro inline-flex items-center gap-2.5">
+            <span className="h-1.5 w-1.5 rounded-full bg-accent animate-pulse-dot" />
+            Lubbock, Texas
           </span>
-        ))}
-      </h1>
+        </motion.div>
 
-      <div className="wrap flex flex-wrap items-end justify-between gap-8">
-        <dl className="flex flex-wrap gap-x-14 gap-y-5">
-          {heroFacts.map((fact) => (
-            <div key={fact.label}>
-              <dt className="label-micro">{fact.label}</dt>
-              <dd className="label-micro mt-1 !text-fg">{fact.value}</dd>
-            </div>
+        <motion.h1 style={still ? undefined : { scale, opacity: nameOpacity }} aria-label={hero.titleAccent} className="display pointer-events-none px-4 py-8 text-center text-[clamp(3rem,19vw,19rem)] !leading-[0.84] !tracking-[-0.055em]">
+          {lines.map((line, row) => (
+            <span key={line} aria-hidden="true" className="hero-line">
+              {[...line].map((letter, i) => (
+                <span key={i} className="hero-letter" style={{ animationDelay: `${0.12 * row + 0.05 * i}s` }}>{letter}</span>
+              ))}
+            </span>
           ))}
-        </dl>
-        <div className="flex flex-wrap gap-2">
-          <Link to="/projects" className="btn-outline">View work</Link>
-          <Link to="/contact" className="btn-outline">Get in touch</Link>
-        </div>
+        </motion.h1>
+
+        <motion.div style={edge} className="wrap flex flex-wrap items-end justify-between gap-8">
+          <dl className="flex flex-wrap gap-x-14 gap-y-5">
+            {heroFacts.map((fact) => (
+              <div key={fact.label}>
+                <dt className="label-micro">{fact.label}</dt>
+                <dd className="label-micro mt-1 !text-fg">{fact.value}</dd>
+              </div>
+            ))}
+          </dl>
+          <div className="flex flex-wrap gap-2">
+            <Link to="/projects" className="btn-outline">View work</Link>
+            <Link to="/contact" className="btn-outline">Get in touch</Link>
+          </div>
+        </motion.div>
       </div>
     </section>
   )
