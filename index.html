@@ -5,7 +5,7 @@
     <link rel="icon" type="image/svg+xml" href="%BASE_URL%favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Sourav Goyal is a computer science student and software engineer building thoughtful web, data, and developer tools." />
-    <meta name="theme-color" content="#faf8f1" />
+    <meta name="theme-color" content="#101110" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Sourav Goyal — Software Engineer & CS Student" />
     <meta property="og:description" content="Projects, experience, and writing from Sourav Goyal, a computer science student at Texas Tech." />
@@ -18,7 +18,7 @@
         "@context": "https://schema.org",
         "@type": "Person",
         "name": "Sourav Goyal",
-        "jobTitle": "Undergraduate Grader and Computer Science Student",
+        "jobTitle": "Computer Science Student",
         "affiliation": {
           "@type": "CollegeOrUniversity",
           "name": "Texas Tech University"
@@ -31,15 +31,17 @@
     </script>
     <script>
       try {
-        if (localStorage.getItem('site-theme') === 'dark') {
+        if (localStorage.getItem('site-theme-v4') !== 'light') {
           document.documentElement.classList.add('dark')
         }
-      } catch (e) {}
+      } catch (e) {
+        document.documentElement.classList.add('dark')
+      }
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Doto:wght@700;900&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap"
       rel="stylesheet"
     />
   </head>

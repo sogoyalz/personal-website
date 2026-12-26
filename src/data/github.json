@@ -1,7 +1,107 @@
 {
-  "checkedAt": "2026-09-21",
+  "checkedAt": "2026-12-26",
   "profileUrl": "https://github.com/sogoyalz",
   "repositories": [
+    {
+      "name": "sogoyalz",
+      "url": "https://github.com/sogoyalz/sogoyalz",
+      "description": null,
+      "language": "Python",
+      "fork": false,
+      "archived": false,
+      "updated": "2026-12-26",
+      "parent": null
+    },
+    {
+      "name": "thinktrace",
+      "url": "https://github.com/sogoyalz/thinktrace",
+      "description": "Practise technical interviews out loud: solve, explain, then replay what you said and wrote",
+      "language": "TypeScript",
+      "fork": false,
+      "archived": false,
+      "updated": "2026-12-26",
+      "parent": null
+    },
+    {
+      "name": "Doomscroll",
+      "url": "https://github.com/sogoyalz/Doomscroll",
+      "description": "Chrome extension that counts the Instagram Reels you watch and reminds you at a limit you choose. Everything stays on your device.",
+      "language": "JavaScript",
+      "fork": false,
+      "archived": false,
+      "updated": "2026-12-24",
+      "parent": null
+    },
+    {
+      "name": "chapter-desk",
+      "url": "https://github.com/sogoyalz/chapter-desk",
+      "description": "Chrome extension that turns a timed transcript into searchable, editable chapters on your device",
+      "language": "JavaScript",
+      "fork": false,
+      "archived": false,
+      "updated": "2026-12-24",
+      "parent": null
+    },
+    {
+      "name": "TickTangle",
+      "url": "https://github.com/sogoyalz/TickTangle",
+      "description": "C++20 order book replay engine for Nasdaq ITCH 5.0 with multithreaded replay, FIFO simulation and an interactive synthetic demo.",
+      "language": "Python",
+      "fork": false,
+      "archived": false,
+      "updated": "2026-12-20",
+      "parent": null
+    },
+    {
+      "name": "personal-website",
+      "url": "https://github.com/sogoyalz/personal-website",
+      "description": "Personal portfolio for Sourav Goyal — projects, experience, skills, and writing.",
+      "language": "JavaScript",
+      "fork": false,
+      "archived": false,
+      "updated": "2026-11-14",
+      "parent": null
+    },
+    {
+      "name": "faultline",
+      "url": "https://github.com/sogoyalz/faultline",
+      "description": "Correctness testing for trading bots under exchange failures",
+      "language": "TypeScript",
+      "fork": false,
+      "archived": false,
+      "updated": "2026-11-14",
+      "parent": null
+    },
+    {
+      "name": "Webbb",
+      "url": "https://github.com/sogoyalz/Webbb",
+      "description": null,
+      "language": "TypeScript",
+      "fork": false,
+      "archived": true,
+      "updated": "2026-11-05",
+      "parent": null
+    },
+    {
+      "name": "get-probe",
+      "url": "https://github.com/sogoyalz/get-probe",
+      "description": null,
+      "language": "TypeScript",
+      "fork": false,
+      "archived": false,
+      "updated": "2026-11-05",
+      "parent": null
+    },
+    {
+      "name": "ENGR1330",
+      "url": "https://github.com/sogoyalz/ENGR1330",
+      "description": null,
+      "language": "Jupyter Notebook",
+      "fork": false,
+      "archived": false,
+      "updated": "2026-11-05",
+      "parent": null
+    },
     {
       "name": "ReelTogether",
       "url": "https://github.com/sogoyalz/ReelTogether",
@@ -9,28 +109,18 @@
       "language": "Python",
       "fork": false,
       "archived": false,
-      "updated": "2026-09-16",
+      "updated": "2026-11-02",
       "parent": null
     },
     {
-      "name": "Doomscroll",
-      "url": "https://github.com/sogoyalz/Doomscroll",
+      "name": "BlueChip",
+      "url": "https://github.com/sogoyalz/BlueChip",
       "description": null,
       "language": "TypeScript",
       "fork": false,
       "archived": false,
-      "updated": "2026-09-09",
+      "updated": "2026-10-30",
       "parent": null
-    },
-    {
-      "name": "flam-psi",
-      "url": "https://github.com/sogoyalz/flam-psi",
-      "description": "Shrub flammability and water potential",
-      "language": null,
-      "fork": true,
-      "archived": false,
-      "updated": "2026-09-07",
-      "parent": "schwilklab/flam-psi"
     },
     {
       "name": "hydra-blast-radius",
@@ -43,26 +133,6 @@
       "parent": null
     },
     {
-      "name": "sogoyalz",
-      "url": "https://github.com/sogoyalz/sogoyalz",
-      "description": null,
-      "language": "Python",
-      "fork": false,
-      "archived": false,
-      "updated": "2026-08-18",
-      "parent": null
-    },
-    {
-      "name": "github-readme-stats",
-      "url": "https://github.com/sogoyalz/github-readme-stats",
-      "description": ":zap: Dynamically generated stats for your github readmes",
-      "language": null,
-      "fork": true,
-      "archived": false,
-      "updated": "2026-07-31",
-      "parent": "anuraghazra/github-readme-stats"
-    },
-    {
       "name": "mintlify-docs",
       "url": "https://github.com/sogoyalz/mintlify-docs",
       "description": "Mintlify-powered public API and product documentation site for HydraDB",
@@ -73,16 +143,6 @@
       "parent": "hydra-db/mintlify-docs"
     },
     {
-      "name": "movie",
-      "url": "https://github.com/sogoyalz/movie",
-      "description": null,
-      "language": "Python",
-      "fork": false,
-      "archived": false,
-      "updated": "2026-03-21",
-      "parent": null
-    },
-    {
       "name": "air",
       "url": "https://github.com/sogoyalz/air",
       "description": null,
@@ -90,36 +150,6 @@
       "fork": false,
       "archived": true,
       "updated": "2025-12-23",
-      "parent": null
-    },
-    {
-      "name": "get-probe",
-      "url": "https://github.com/sogoyalz/get-probe",
-      "description": null,
-      "language": null,
-      "fork": false,
-      "archived": false,
-      "updated": "2025-11-28",
-      "parent": null
-    },
-    {
-      "name": "Webbb",
-      "url": "https://github.com/sogoyalz/Webbb",
-      "description": null,
-      "language": "JavaScript",
-      "fork": false,
-      "archived": false,
-      "updated": "2025-11-20",
-      "parent": null
-    },
-    {
-      "name": "ai-memory-replica",
-      "url": "https://github.com/sogoyalz/ai-memory-replica",
-      "description": null,
-      "language": "TypeScript",
-      "fork": false,
-      "archived": false,
-      "updated": "2025-10-23",
       "parent": null
     },
     {
@@ -133,26 +163,6 @@
       "parent": "junobuild/juno"
     },
     {
-      "name": "probep",
-      "url": "https://github.com/sogoyalz/probep",
-      "description": null,
-      "language": "HTML",
-      "fork": true,
-      "archived": false,
-      "updated": "2025-10-15",
-      "parent": "Sahil5H4RD4/probe"
-    },
-    {
-      "name": "IG",
-      "url": "https://github.com/sogoyalz/IG",
-      "description": null,
-      "language": "TypeScript",
-      "fork": false,
-      "archived": false,
-      "updated": "2025-10-14",
-      "parent": null
-    },
-    {
       "name": "EduHaven",
       "url": "https://github.com/sogoyalz/EduHaven",
       "description": " EduHaven: A Student-Centric Learning Platform",
@@ -161,16 +171,6 @@
       "archived": false,
       "updated": "2025-10-14",
       "parent": "EduHaven/EduHaven"
-    },
-    {
-      "name": "TaskManDash",
-      "url": "https://github.com/sogoyalz/TaskManDash",
-      "description": null,
-      "language": null,
-      "fork": true,
-      "archived": false,
-      "updated": "2025-10-11",
-      "parent": "bhadradebapriya2021-bit/TaskManDash"
     },
     {
       "name": "ghostfolio",
@@ -193,16 +193,6 @@
       "parent": "GDGBabcockUniversity/gdg-babcock-hacktoberfest-2025"
     },
     {
-      "name": "MailLogSentinel",
-      "url": "https://github.com/sogoyalz/MailLogSentinel",
-      "description": "Lightweight Postfix SASL log watchdog. Under systemd, it tails mail logs incrementally (near-real time), appends normalized events to a CSV, daily email summarizes activity, and export to SQLite database.",
-      "language": null,
-      "fork": true,
-      "archived": false,
-      "updated": "2025-10-06",
-      "parent": "monozoide/MailLogSentinel"
-    },
-    {
       "name": "YouTube-Download-Manager",
       "url": "https://github.com/sogoyalz/YouTube-Download-Manager",
       "description": "YouTube Download Manager is a Flutter mobile application developed as part of an academic assignment submission by the project owner. The app provides users a simple and intuitive way to fetch YouTube video information and download videos directly to their device, with the ability to select the desired video quality.",
@@ -221,16 +211,6 @@
       "archived": false,
       "updated": "2025-10-03",
       "parent": "arya2004/beginner-python-mini-projects-hacktoberfest-2025"
-    },
-    {
-      "name": "ENGR1330",
-      "url": "https://github.com/sogoyalz/ENGR1330",
-      "description": null,
-      "language": "Jupyter Notebook",
-      "fork": false,
-      "archived": false,
-      "updated": "2025-02-16",
-      "parent": null
     }
   ],
   "contributions": [

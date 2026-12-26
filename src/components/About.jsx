@@ -1,111 +1,72 @@
 import { about } from '../data/content'
 import SectionHeader from './ui/SectionHeader'
-import TerminalChrome from './ui/TerminalChrome'
 import Reveal from './ui/Reveal'
 import { Critter } from './LittleFriends'
 
+const toolsets = [
+  { label: 'Engineering', tools: about.devTools },
+  { label: 'Design & creative', tools: about.creativeTools },
+]
+
 export default function About() {
   return (
-    <section id="about" className="relative py-28 border-b border-line overflow-hidden">
-      <div className="max-w-[1200px] mx-auto px-6">
-        {/* Section label */}
-        <Reveal className="mb-14" duration={0.6}>
-          <SectionHeader label="About" title={about.heading} />
-        </Reveal>
+    <section className="py-24">
+      <div className="wrap">
+        <SectionHeader as="h1" label="About" title={<>Usually <em>curious</em></>} />
 
-        {/* Two-column: portrait card + bio */}
-        <div className="grid grid-cols-[340px_1fr] gap-14 max-lg:grid-cols-1 max-lg:gap-10 items-start">
-          {/* Portrait card */}
-          <Reveal
-            delay={0.1}
-            duration={0.6}
-            className="relative max-lg:max-w-[340px] max-lg:mx-auto w-full"
-          >
-            <TerminalChrome path="~/sourav/portrait">
-              <div className="aspect-[4/5] overflow-hidden">
-                <img
-                  src={`${import.meta.env.BASE_URL}images/sourav.png`}
-                  alt="Sourav Goyal"
-                  className="w-full h-full object-cover object-top grayscale hover:grayscale-0 transition-all duration-500"
-                />
-              </div>
-            </TerminalChrome>
-            <div className="portrait-cat" aria-hidden="true"><Critter kind="cat" /><span>seems like a nice human.</span></div>
-            {/* Floating credential badge */}
-            <div className="absolute -bottom-4 -right-4 max-sm:right-2 px-4 py-3 rounded-[6px] border border-line bg-card shadow-lg">
-              <span className="block label-micro">CS · Junior</span>
-              <span className="block mt-1 text-[0.8rem] font-semibold text-fg">Texas Tech University</span>
+        <div className="mt-20 grid grid-cols-[1fr_1.7fr] items-start gap-16 max-lg:grid-cols-1">
+          <Reveal className="relative w-full max-w-[420px]">
+            <div className="aspect-[4/5] overflow-hidden rounded-[18px] border border-line">
+              <img
+                src={`${import.meta.env.BASE_URL}images/sourav.png`}
+                alt="Sourav Goyal"
+                className="h-full w-full object-cover object-top grayscale transition-all duration-500 hover:grayscale-0"
+              />
             </div>
+            <div className="paper portrait-cat !rounded-2xl p-2" aria-hidden="true"><Critter kind="cat" /></div>
           </Reveal>
 
-          {/* Bio + tools */}
           <div>
-            <div className="flex flex-col gap-4">
-              {about.bio.map((para, i) => (
-                <Reveal
-                  key={i}
-                  as="p"
-                  delay={0.15 + i * 0.08}
-                  duration={0.6}
-                  className="text-body text-[0.95rem] leading-[1.9]"
-                >
-                  {para}
-                </Reveal>
+            {about.bio.map((paragraph, i) => (
+              <Reveal
+                key={i}
+                as="p"
+                className={i === 0
+                  ? 'text-[clamp(1.35rem,2.1vw,1.9rem)] font-medium leading-[1.3] tracking-[-0.025em]'
+                  : 'mt-7 max-w-[62ch] text-[1.02rem] leading-[1.75] text-body'}
+              >
+                {paragraph}
+              </Reveal>
+            ))}
+            <div className="mt-12 grid grid-cols-2 gap-10 max-sm:grid-cols-1">
+              {toolsets.map((set) => (
+                <div key={set.label}>
+                  <h2 className="label-micro">{set.label}</h2>
+                  <div className="mt-4 flex flex-wrap gap-1.5">
+                    {set.tools.map((tool) => <span key={tool} className="chip">{tool}</span>)}
+                  </div>
+                </div>
               ))}
             </div>
-
-            {/* Toolset split */}
-            <Reveal delay={0.45} duration={0.6} className="mt-8 grid grid-cols-2 max-sm:grid-cols-1 gap-8">
-              <div>
-                <h4 className="label-micro mb-3">Engineering</h4>
-                <div className="flex flex-wrap gap-2">
-                  {about.devTools.map((tool) => (
-                    <span key={tool} className="chip">{tool}</span>
-                  ))}
-                </div>
-              </div>
-              <div>
-                <h4 className="label-micro mb-3">Design &amp; Creative</h4>
-                <div className="flex flex-wrap gap-2">
-                  {about.creativeTools.map((tool) => (
-                    <span key={tool} className="chip">{tool}</span>
-                  ))}
-                </div>
-              </div>
-            </Reveal>
           </div>
         </div>
 
-        {/* Stat tiles */}
-        <Reveal
-          delay={0.4}
-          duration={0.6}
-          className="mt-16 grid grid-cols-4 max-sm:grid-cols-2 border border-line divide-x divide-line max-sm:divide-x-0 max-sm:divide-y bg-card"
-        >
-          {about.stats.map((s) => (
-            <div key={s.label} className="p-7 max-sm:p-5 text-center max-sm:[&:nth-child(odd)]:border-r max-sm:[&:nth-child(odd)]:border-line">
-              <div className="stat-number text-[clamp(2.4rem,4vw,3.4rem)] leading-none text-fg">
-                {s.value}
-              </div>
-              <div className="mt-3 label-micro leading-snug">{s.label}</div>
+        <dl className="mt-24 grid grid-cols-4 border-y border-line max-lg:grid-cols-2">
+          {about.stats.map((stat) => (
+            <div key={stat.label} className="flex flex-col-reverse justify-end gap-4 py-9 pr-6">
+              <dt className="label-micro">{stat.label}</dt>
+              <dd className="display text-[clamp(2.8rem,6vw,5.4rem)] tabular-nums">{stat.value}</dd>
             </div>
           ))}
-        </Reveal>
-
-        {/* Fact cells */}
-        <Reveal
-          delay={0.5}
-          duration={0.6}
-          className="mt-6 grid grid-cols-4 max-lg:grid-cols-2 max-sm:grid-cols-1 border border-line divide-x divide-line max-lg:divide-x-0 max-lg:divide-y"
-        >
-          {about.facts.map((f) => (
-            <div key={f.title} className="p-6 bg-card hover:bg-card-hover transition-colors group">
-              <span className="text-[1.4rem] group-hover:scale-110 inline-block transition-transform">{f.emoji}</span>
-              <strong className="block mt-3 text-[0.95rem] font-semibold text-fg">{f.title}</strong>
-              <span className="block mt-1 text-[0.8rem] font-mono text-muted">{f.sub}</span>
-            </div>
+        </dl>
+        <ul className="mt-9 grid grid-cols-4 gap-x-6 gap-y-8 max-lg:grid-cols-2 max-sm:grid-cols-1">
+          {about.facts.map((fact) => (
+            <li key={fact.title}>
+              <p className="serif-note">{fact.title}</p>
+              <p className="mt-2 text-[0.9rem] text-body">{fact.sub}</p>
+            </li>
           ))}
-        </Reveal>
+        </ul>
       </div>
     </section>
   )

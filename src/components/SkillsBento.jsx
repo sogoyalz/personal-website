@@ -1,80 +1,22 @@
 import { skillsBento } from '../data/content'
 import Reveal from './ui/Reveal'
+import SectionHeader from './ui/SectionHeader'
 
-export default function SkillsBento() {
+export default function SkillsBento({ as, label = 'Skills' }) {
   return (
-    <section id="skills" className="py-28 border-b border-line">
-      <div className="max-w-[1400px] mx-auto px-6 grid grid-cols-[1fr_2fr] max-lg:grid-cols-1 gap-16 max-lg:gap-10">
-        {/* Left: sticky heading */}
-        <Reveal className="lg:sticky lg:top-28 self-start" y={30} duration={0.6}>
-          <span className="label-micro">Skills</span>
-          <h2 className="mt-4 text-[clamp(2rem,3.6vw,3rem)] font-bold tracking-[-0.02em] leading-[1.15] text-fg">
-            Skills &amp;
-            <br />
-            <span className="text-muted">Expertise</span>
-          </h2>
-          <p className="mt-6 text-body text-[0.95rem] leading-[1.8] max-w-[380px]">
-            A focused set of engineering skills — from shipping full-stack web
-            applications to applied machine learning and open-source work.
-          </p>
-        </Reveal>
-
-        {/* Right: bento grid */}
-        <div className="grid grid-cols-2 max-sm:grid-cols-1 border border-line divide-line">
-          {skillsBento.map((s, i) => {
-            const count = skillsBento.length
-            const inset = i === 0 || i === count - 1
-            const isLastRow = i >= count - (count % 2 === 0 ? 2 : 1)
-            const isLastItem = i === count - 1
-            return (
-              <Reveal
-                key={s.title}
-                className={`p-8 border-line transition-all duration-300 group hover:-translate-y-0.5 ${
-                  inset
-                    ? 'bg-inset bg-scanlines'
-                    : 'bg-card hover:bg-card-hover'
-                } ${i % 2 === 0 ? 'sm:border-r' : ''} ${
-                  isLastRow ? 'max-sm:border-b' : 'border-b'
-                } ${isLastItem ? 'max-sm:border-b-0' : ''}`}
-                delay={0.08 * i}
-              >
-                {inset && (
-                  <span className="block font-mono text-[0.65rem] text-inset-body mb-3">
-                    /skills/layer_{String(i + 1).padStart(2, '0')}
-                  </span>
-                )}
-                <h3
-                  className={`text-[1.05rem] font-semibold ${
-                    inset ? 'text-inset-fg' : 'text-fg'
-                  }`}
-                >
-                  {s.title}
-                </h3>
-                <p
-                  className={`mt-2.5 text-[0.85rem] leading-[1.7] ${
-                    inset ? 'text-inset-body' : 'text-body'
-                  }`}
-                >
-                  {s.desc}
-                </p>
-                <div className="mt-5 flex gap-2 flex-wrap">
-                  {s.chips.map((c) => (
-                    <span
-                      key={c}
-                      className={
-                        inset
-                          ? 'inline-flex items-center gap-1 font-mono text-[0.68rem] text-inset-body border border-inset-line bg-transparent rounded-[3px] px-2 py-1 whitespace-nowrap'
-                          : 'chip'
-                      }
-                    >
-                      {inset && <span aria-hidden>[•]</span>}
-                      {c}
-                    </span>
-                  ))}
-                </div>
-              </Reveal>
-            )
-          })}
+    <section className="py-28 max-sm:py-20">
+      <div className="wrap">
+        <SectionHeader as={as} label={label} title={<>What I <em>work</em> with</>} sub="From full-stack web apps to graphs, browser extensions, and open source." />
+        <div className="mt-16 grid grid-cols-2 gap-x-12 border-b border-line max-md:grid-cols-1">
+          {skillsBento.map((skill, i) => (
+            <Reveal key={skill.title} className="border-t border-line py-8" delay={0.06 * (i % 2)}>
+              <h3 className="text-[1.45rem] font-semibold leading-tight tracking-[-0.025em]">{skill.title}</h3>
+              <p className="mt-3 max-w-[52ch] text-[0.95rem] leading-relaxed text-body">{skill.desc}</p>
+              <div className="mt-5 flex flex-wrap gap-1.5">
+                {skill.chips.map((chip) => <span key={chip} className="chip">{chip}</span>)}
+              </div>
+            </Reveal>
+          ))}
         </div>
       </div>
     </section>

@@ -1,6 +1,7 @@
 import { lazy, Suspense } from 'react'
 import { Routes, Route } from 'react-router-dom'
 import { ThemeProvider } from './context/ThemeContext'
+import ParticleField from './components/ParticleField'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import ScrollToTop from './components/ScrollToTop'
@@ -24,8 +25,9 @@ export default function App() {
     <ThemeProvider>
       <ScrollToTop />
       <PageMeta />
+      <ParticleField />
       <Navbar />
-      <main>
+      <main className="relative z-[1]">
         <Suspense fallback={<PageFallback />}>
           <Routes>
             <Route path="/" element={<Home />} />

@@ -1,4 +1,4 @@
-// Portfolio copy. GitHub-backed project details checked 2026-09-21.
+// Portfolio copy. GitHub-backed project details checked 2026-12-26.
 // Public repository metadata and contribution sources live in github.json.
 
 export const socials = [
@@ -14,14 +14,30 @@ export const phone = '+1 806-559-8643'
 export const location = 'Lubbock, TX'
 
 export const hero = {
-  badge: 'CS Junior @ Texas Tech · Open to Summer 2027 SWE Internships',
   titleAccent: 'Sourav Goyal',
   titleRest: 'Software Engineer & Builder',
-  subtitle:
-    'Computer Science student and undergraduate grader for Data Structures at Texas Tech. I build tools for the things I’m curious about: how software connects, what our feeds repeat, and what to watch next. My recent work spans supply-chain graphs, browser extensions, and full-stack movie discovery. Open to Summer 2027 software engineering internships.',
 }
 
-// "Works perfectly with" marquee — react-icons keys resolved in TechMarquee.
+// Three facts along the bottom edge of the hero.
+export const heroFacts = [
+  { label: 'Studying', value: 'CS, Texas Tech' },
+  { label: 'Building', value: 'Web, data & dev tools' },
+  { label: 'Open to', value: 'Summer 2027 SWE internships' },
+]
+
+// Homepage statement. Words wrapped in *asterisks* are set in serif italic.
+export const statement =
+  'I build tools for the things I’m *curious* about: how software *connects*, what our feeds *repeat*, and what to *watch* next.'
+
+// Homepage recognition list.
+export const recognition = [
+  { title: 'Supercontributor', note: 'Six merged pull requests during Hacktoberfest', org: 'Hacktoberfest 2025' },
+  { title: 'Dean’s Honor List', note: 'Honors College, with minors in AI and Mathematics', org: 'Texas Tech University' },
+  { title: 'Co-founder', note: 'Shipped the site and opened early access', org: 'Probe (now Trace)' },
+  { title: 'Hack Hydra', note: 'Built Hydra Blast Radius for Track 2A', org: 'Hackathon, 2026' },
+]
+
+// "Works perfectly with" marquee.
 export const techMarquee = [
   'TypeScript', 'Python', 'React', 'Next.js', 'FastAPI', 'SQLAlchemy',
   'JavaScript', 'Tailwind', 'Git', 'Docker', 'HTML5', 'CSS3',
@@ -30,20 +46,20 @@ export const techMarquee = [
 export const about = {
   heading: 'About Me',
   bio: [
-    "I'm Sourav Goyal, a junior Computer Science student at Texas Tech University's Whitacre College of Engineering, with minors in Artificial Intelligence and Mathematics. I'm a first-generation and Honors College student, and I currently serve as an undergraduate grader for CS 2413 — Data Structures.",
-    "My recent projects include Hydra Blast Radius, which maps npm supply-chain exposure; Doomscroll, a local-only extension for spotting repetitive Instagram Reels content; and ReelTogether, a movie discovery app with private watchlists. I work across TypeScript, React, Next.js, Python, and FastAPI, with an interest in the details that make a tool trustworthy.",
+    "I'm Sourav Goyal, a junior Computer Science student at Texas Tech University's Whitacre College of Engineering, with minors in Artificial Intelligence and Mathematics. I'm a first-generation and Honors College student, and I was the undergraduate grader for CS 2413 — Data Structures in Fall 2026.",
+    "My recent projects include TickTangle, which replays an order book to explain late quotes; ThinkTrace, a place to practise technical interviews out loud; and Faultline, which tests trading bots against exchange failures. I work across TypeScript, React, Python, FastAPI, and C++, with an interest in the details that make a tool trustworthy.",
     "I also contribute to open source, from Juno’s frontend to Python utilities and community websites. Away from the editor, I like movies and writing poetry. Sometimes the best debugging strategy is doing absolutely nothing for a bit.",
     "I'm currently seeking a Summer 2027 software engineering internship where I can contribute to a real development team while continuing to grow as an engineer.",
   ],
   facts: [
     { emoji: '🎓', title: 'Texas Tech University', sub: 'B.S. Computer Science · Junior' },
     { emoji: '🧠', title: 'AI & Math Minors', sub: 'Whitacre College of Engineering' },
-    { emoji: '🏅', title: "Dean's Honor List", sub: '3.87 GPA · Honors College' },
+    { emoji: '🏅', title: "Dean's Honor List", sub: '3.70 GPA · Honors College' },
     { emoji: '🌐', title: 'Open Source', sub: 'Hacktoberfest 2025 Supercontributor' },
   ],
   // Headline metrics rendered as a stats bar.
   stats: [
-    { value: '3.87', label: 'GPA · Dean’s List' },
+    { value: '3.70', label: 'GPA · Dean’s List' },
     { value: '6', label: 'Merged Open-Source PRs' },
     { value: '1', label: 'Startup Co-Founded' },
     { value: '2028', label: 'Expected Graduation' },
@@ -92,7 +108,7 @@ export const skillsBento = [
   },
   {
     title: 'Leadership & Mentoring',
-    desc: 'Supporting roughly 55 Data Structures students as an undergraduate grader and mentoring students through LYFE and Career Advancement programs.',
+    desc: 'Supported roughly 55 Data Structures students as an undergraduate grader, and mentor students through LYFE and Career Advancement programs.',
     chips: ['CS 2413 Grader', 'LYFE Mentor', 'Career Mentor'],
     size: 'md',
   },
@@ -104,7 +120,49 @@ export const skillsBento = [
   },
 ]
 
+// The first six appear in the homepage carousel.
 export const projects = [
+  {
+    id: 'ticktangle',
+    title: 'TickTangle',
+    tag: 'Trading Systems',
+    emoji: '⏱️',
+    desc: 'An order book replay engine for Nasdaq ITCH 5.0 messages. It compares shared and separate processing queues to show when one instrument’s updates made another’s quote late. The browser demo runs on synthetic sessions.',
+    tech: ['C++20', 'Multithreading', 'Python', 'JavaScript'],
+    link: 'https://ticktangle.vercel.app/',
+    linkLabel: 'Live demo',
+    github: 'https://github.com/sogoyalz/TickTangle',
+  },
+  {
+    id: 'thinktrace',
+    title: 'ThinkTrace',
+    tag: 'Full Stack',
+    emoji: '🎙️',
+    desc: 'Technical interview practice that trains the part most coding sites skip: explaining your thinking out loud. Solve in the browser, then replay what you said, wrote, and tested on one timeline. In development; runs locally for now.',
+    tech: ['React', 'TypeScript', 'FastAPI', 'PostgreSQL'],
+    link: null,
+    github: 'https://github.com/sogoyalz/thinktrace',
+  },
+  {
+    id: 'faultline',
+    title: 'Faultline',
+    tag: 'Developer Tool',
+    emoji: '⚡',
+    desc: 'Correctness testing for trading bots. Runs a bot against a local fake exchange, injects repeatable failures such as lost acknowledgements and frozen prices, and points to the exact events behind each failed check.',
+    tech: ['TypeScript', 'Node.js', 'WebSockets', 'Fault Injection'],
+    link: null,
+    github: 'https://github.com/sogoyalz/faultline',
+  },
+  {
+    id: 'doomscroll',
+    title: 'Doomscroll',
+    tag: 'Browser Extension',
+    emoji: '🌱',
+    desc: 'A Chrome extension that counts the Instagram Reels you watch and reminds you at a limit you choose. It also guesses topics from captions and hashtags. Everything stays on your device, with no server or telemetry.',
+    tech: ['TypeScript', 'React', 'Chrome MV3', 'IndexedDB'],
+    link: null,
+    github: 'https://github.com/sogoyalz/Doomscroll',
+  },
   {
     id: 'hydra-blast-radius',
     title: 'Hydra Blast Radius',
@@ -117,14 +175,25 @@ export const projects = [
     github: 'https://github.com/sogoyalz/hydra-blast-radius',
   },
   {
-    id: 'doomscroll',
-    title: 'Doomscroll',
+    id: 'chapter-desk',
+    title: 'Chapter Desk',
     tag: 'Browser Extension',
-    emoji: '🌱',
-    desc: 'A local-only Chrome extension that tracks watched Instagram Reels and detects repetitive content categories against a personal baseline. Includes a dashboard and optional interventions. Feed patterns stay on the device; it does not infer the viewer’s emotional state.',
-    tech: ['TypeScript', 'React', 'Chrome MV3', 'IndexedDB'],
+    emoji: '📑',
+    desc: 'A Chrome extension that turns a timed transcript into draft chapters you can search, edit, and copy. A small language model runs on your device, with word matching as the fallback.',
+    tech: ['JavaScript', 'Chrome Extension', 'Transformers.js', 'ONNX'],
     link: null,
-    github: 'https://github.com/sogoyalz/Doomscroll',
+    github: 'https://github.com/sogoyalz/chapter-desk',
+  },
+  {
+    id: 'bluechip',
+    title: 'BlueChip',
+    tag: 'Full Stack',
+    emoji: '📈',
+    desc: 'A crypto trading platform with live market data, order book depth, and orders placed on Gemini’s sandbox exchange. Test funds only, never real money. The free host sleeps, so the first load can take a minute.',
+    tech: ['React', 'TypeScript', 'Express', 'MongoDB'],
+    link: 'https://bluechip-hn6y.onrender.com/',
+    linkLabel: 'Live demo',
+    github: 'https://github.com/sogoyalz/BlueChip',
   },
   {
     id: 'reeltogether',
@@ -175,15 +244,14 @@ export const projects = [
   },
   {
     id: 4,
-    title: 'Personal Portfolio v3',
+    title: 'Personal Portfolio v4',
     tag: 'Web Dev',
     emoji: '💻',
     desc:
-      'This little corner of the internet: a warm graph-paper portfolio with poetry, projects, and an interactive crew of cats, frogs, a dog, and a snail. Built with React, Vite, Tailwind, and Framer Motion.',
+      'This little corner of the internet: big type, a particle field that reshapes itself as you scroll, and an interactive crew of a cat, a frog, a dog, and a snail. Built with React, Vite, Tailwind, and Framer Motion.',
     tech: ['React', 'Vite', 'Framer Motion', 'Tailwind'],
-    // TODO: set the live URL + repo once deployed/pushed
-    link: null,
-    github: null,
+    link: 'https://sogoyalz.github.io/personal-website/',
+    github: 'https://github.com/sogoyalz/personal-website',
   },
   {
     id: 'movie-pulse',
@@ -193,7 +261,7 @@ export const projects = [
     desc: 'A movie research and analytics app bringing together TMDB catalog data, YouTube trailer metrics, and OMDb metadata. Includes film comparisons, charts, database migrations, and container configuration.',
     tech: ['Next.js', 'FastAPI', 'React Query', 'Recharts'],
     link: null,
-    github: 'https://github.com/sogoyalz/movie',
+    github: null, // repository is no longer public
   },
   {
     id: 'air',
@@ -213,8 +281,8 @@ export const timeline = [
     date: 'Sep 1 — Dec 22, 2026',
     title: 'Undergraduate Grader — CS 2413 Data Structures',
     org: 'Texas Tech University · Department of Computer Science',
-    desc: 'Support approximately 55 students across lecture and lab sections. Grade coursework, hold office hours, help students with course material, prepare assessment questions, and assist with Canvas course materials.',
-    summary: 'Grade coursework and support approximately 55 CS 2413 students across lecture and lab sections.',
+    desc: 'Supported approximately 55 students across lecture and lab sections. Graded coursework, held office hours, helped students with course material, prepared assessment questions, and assisted with Canvas course materials.',
+    summary: 'Graded coursework and supported approximately 55 CS 2413 students across lecture and lab sections.',
     tags: ['Data Structures', 'Grading', 'Student Support', 'Canvas'],
   },
   {
@@ -278,7 +346,7 @@ export const timeline = [
     date: 'Aug 2024 — May 2028',
     title: 'B.S., Computer Science',
     org: 'Texas Tech University — Whitacre College of Engineering',
-    desc: "Bachelor of Science in Computer Science with minors in Artificial Intelligence and Mathematics. Junior in good standing on the Dean's Honor List (3.87 GPA), Honors College, and a first-generation student active in ACM, the Google Developer Student Club, and TrUE Scholars.",
+    desc: "Bachelor of Science in Computer Science with minors in Artificial Intelligence and Mathematics. Junior in good standing on the Dean's Honor List (3.70 GPA), Honors College, and a first-generation student active in ACM, the Google Developer Student Club, and TrUE Scholars.",
     tags: ['Computer Science', 'AI & Math Minors', "Dean's List"],
   },
 ]

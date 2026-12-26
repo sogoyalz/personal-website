@@ -1,17 +1,14 @@
-// Shared section heading: micro-label eyebrow + big mono title + gray sub.
-export default function SectionHeader({ label, title, titleId, sub, align = 'left', className = '' }) {
-  const centered = align === 'center'
+// Section heading: mono label in the margin, oversized title, optional aside.
+// Wrap a word of `title` in <em> to set it in the serif italic.
+export default function SectionHeader({ as: Tag = 'h2', label, title, titleId, sub, children }) {
   return (
-    <div className={`${centered ? 'text-center' : ''} ${className}`}>
-      <span className="label-micro">{label}</span>
-      <h2 id={titleId} className="mt-4 text-[clamp(2rem,3.6vw,3rem)] font-bold leading-[1.1] tracking-[-0.02em] text-fg">
-        {title}
-      </h2>
-      {sub && (
-        <p className={`mt-4 max-w-[560px] text-[0.95rem] leading-relaxed text-body ${centered ? 'mx-auto' : ''}`}>
-          {sub}
-        </p>
-      )}
+    <div className="grid grid-cols-[1fr_3fr] gap-x-8 gap-y-6 max-lg:grid-cols-1">
+      <span className="label-micro lg:pt-3">{label}</span>
+      <div className="flex flex-wrap items-end justify-between gap-x-12 gap-y-8">
+        <Tag id={titleId} className="display text-[clamp(2.7rem,7.2vw,6.8rem)]">{title}</Tag>
+        {sub && <p className="max-w-[340px] text-[0.95rem] leading-relaxed text-body">{sub}</p>}
+        {children}
+      </div>
     </div>
   )
 }

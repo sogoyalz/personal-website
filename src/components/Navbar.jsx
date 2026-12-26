@@ -1,14 +1,14 @@
 import { useEffect, useRef, useState } from 'react'
 import { NavLink, Link } from 'react-router-dom'
-import { AnimatePresence, motion } from 'framer-motion'
-import { FiMenu, FiX } from 'react-icons/fi'
 import { navLinks } from '../data/content'
 import ThemeToggle from './ThemeToggle'
 
 export default function Navbar() {
   const [open, setOpen] = useState(false)
+  const [hidden, setHidden] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const menuButtonRef = useRef(null)
+
   useEffect(() => {
     if (!open) return undefined
     const closeOnEscape = (event) => {
@@ -17,109 +17,78 @@ export default function Navbar() {
         menuButtonRef.current?.focus()
       }
     }
+    document.body.style.overflow = 'hidden'
     window.addEventListener('keydown', closeOnEscape)
-    return () => window.removeEventListener('keydown', closeOnEscape)
+    return () => {
+      document.body.style.overflow = ''
+      window.removeEventListener('keydown', closeOnEscape)
+    }
   }, [open])
 
+  // Step aside while reading down the page; return on the way back up.
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12)
-    onScroll()
+    let last = window.scrollY
+    const onScroll = () => {
+      const y = window.scrollY
+      setScrolled(y > 40)
+      if (Math.abs(y - last) < 6) return
+      setHidden(y > last && y > 160)
+      last = y
+    }
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
-  const linkClass = ({ isActive }) =>
-    `relative font-mono text-[0.72rem] uppercase tracking-[0.12em] transition-colors cursor-pointer after:absolute after:-bottom-1.5 after:left-0 after:h-[1.5px] after:bg-fg after:transition-all after:duration-300 ${
-      isActive ? 'text-fg after:w-full' : 'text-muted hover:text-fg after:w-0 hover:after:w-full'
-    }`
-
   return (
-    <header
-      className={`fixed top-0 inset-x-0 z-40 bg-surface/85 backdrop-blur-md border-b transition-shadow duration-300 ${
-        scrolled ? 'border-line shadow-[0_1px_0_0_var(--color-line),0_8px_24px_-16px_rgba(0,0,0,0.25)]' : 'border-line'
-      }`}
-    >
-      <nav
-        className={`max-w-[1400px] mx-auto flex items-center justify-between px-6 transition-[height] duration-300 ${
-          scrolled ? 'h-[56px]' : 'h-[64px]'
-        }`}
+    <>
+      <header
+        className={`fixed inset-x-0 top-0 z-50 border-b transition duration-500 focus-within:translate-y-0 ${scrolled && !open ? 'border-line bg-surface/90 backdrop-blur-md' : 'border-transparent'} ${hidden && !open ? '-translate-y-full' : ''}`}
       >
-        {/* Wordmark */}
-        <Link
-          to="/"
-          onClick={() => setOpen(false)}
-          className="flex items-center gap-2.5 cursor-pointer select-none"
-        >
-          <span className="w-7 h-7 rounded-[4px] bg-fg text-surface font-bold text-[0.8rem] flex items-center justify-center">
-            SG
-          </span>
-          <span className="font-bold text-[1.05rem] tracking-tight text-fg">Sourav.</span>
-        </Link>
-
-        {/* Desktop links */}
-        <ul className="hidden lg:flex items-center gap-7">
-          {navLinks.map((l) => (
-            <li key={l.to}>
-              <NavLink to={`/${l.to}`} className={linkClass}>
-                {l.label}
-              </NavLink>
-            </li>
-          ))}
-        </ul>
-
-        {/* Right side */}
-        <div className="hidden lg:flex items-center gap-3">
-          <ThemeToggle />
-          <Link to="/contact" className="btn-solid !px-4 !py-2 !text-[0.7rem]">
-            Get In Touch
+        <nav aria-label="Primary" className="wrap flex h-[72px] items-center justify-between">
+          <Link to="/" onClick={() => setOpen(false)} className="label-micro py-3 !text-inherit">
+            Sourav Goyal
           </Link>
+          <ul className="flex items-center gap-8 max-lg:hidden">
+            {navLinks.map((link) => (
+              <li key={link.to}>
+                <NavLink
+                  to={`/${link.to}`}
+                  className={({ isActive }) => `label-micro border-b py-1.5 !text-inherit transition-opacity hover:opacity-100 ${isActive ? 'border-current' : 'border-transparent opacity-70'}`}
+                >
+                  {link.label}
+                </NavLink>
+              </li>
+            ))}
+          </ul>
+          <div className="flex items-center gap-2">
+            <ThemeToggle />
+            <button
+              ref={menuButtonRef}
+              type="button"
+              className="label-micro min-h-11 cursor-pointer !text-inherit lg:hidden"
+              onClick={() => setOpen(!open)}
+              aria-expanded={open}
+              aria-controls="mobile-navigation"
+            >
+              {open ? 'Close' : 'Menu'}
+            </button>
+          </div>
+        </nav>
+      </header>
+
+      {open && (
+        <div id="mobile-navigation" className="fixed inset-0 z-40 flex items-center overflow-y-auto bg-surface pt-[72px] lg:hidden">
+          <ul className="wrap py-6">
+            {navLinks.map((link) => (
+              <li key={link.to} className="border-b border-line">
+                <NavLink to={`/${link.to}`} onClick={() => setOpen(false)} className={({ isActive }) => `display block py-4 text-[2.3rem] !leading-none ${isActive ? '!text-accent' : ''}`}>
+                  {link.label}
+                </NavLink>
+              </li>
+            ))}
+          </ul>
         </div>
-
-        {/* Mobile hamburger */}
-        <button
-          ref={menuButtonRef}
-          className="lg:hidden text-fg cursor-pointer"
-          onClick={() => setOpen(!open)}
-          aria-label="Toggle menu"
-          aria-expanded={open}
-          aria-controls="mobile-navigation"
-        >
-          {open ? <FiX size={22} /> : <FiMenu size={22} />}
-        </button>
-      </nav>
-
-      {/* Mobile menu */}
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            id="mobile-navigation"
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: 'auto', opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.25, ease: [0.4, 0, 0.2, 1] }}
-            className="lg:hidden overflow-hidden border-t border-line bg-surface"
-          >
-            <div className="px-6 py-4">
-              <ul className="flex flex-col gap-4">
-                {navLinks.map((l) => (
-                  <li key={l.to}>
-                    <NavLink
-                      to={`/${l.to}`}
-                      onClick={() => setOpen(false)}
-                      className={linkClass}
-                    >
-                      {l.label}
-                    </NavLink>
-                  </li>
-                ))}
-              </ul>
-              <div className="mt-5 pt-4 border-t border-line flex items-center gap-3">
-                <ThemeToggle />
-              </div>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </header>
+      )}
+    </>
   )
 }

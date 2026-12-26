@@ -4,12 +4,13 @@ const ThemeContext = createContext(null)
 
 export function ThemeProvider({ children }) {
   const [theme, setTheme] = useState(() => {
-    const saved = localStorage.getItem('site-theme')
-    return saved === 'dark' ? 'dark' : 'light'
+    // Versioned key: the old one stored 'light' for every visitor, chosen or not.
+    const saved = localStorage.getItem('site-theme-v4')
+    return saved === 'light' ? 'light' : 'dark'
   })
 
   useEffect(() => {
-    localStorage.setItem('site-theme', theme)
+    localStorage.setItem('site-theme-v4', theme)
     document.documentElement.classList.toggle('dark', theme === 'dark')
   }, [theme])
 

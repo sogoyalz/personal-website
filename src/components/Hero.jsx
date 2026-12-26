@@ -1,77 +1,42 @@
 import { Link } from 'react-router-dom'
-import { motion } from 'framer-motion'
-import { hero } from '../data/content'
-import LittleFriends from './LittleFriends'
+import { hero, heroFacts } from '../data/content'
 
-// Reduced-motion-safe fade: hero content is always mounted (no
-// scroll-trigger needed at the top of the page) but must still
-// skip the transform when the user prefers reduced motion.
-const reducedMotion =
-  typeof window !== 'undefined' &&
-  window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
-
-const fadeUp = (delay) => ({
-  initial: reducedMotion ? false : { opacity: 0, y: 24 },
-  animate: { opacity: 1, y: 0 },
-  transition: reducedMotion
-    ? { duration: 0 }
-    : { duration: 0.6, delay, ease: [0.4, 0, 0.2, 1] },
-})
+const lines = hero.titleAccent.split(' ')
 
 export default function Hero() {
   return (
-    <section
-      id="hero"
-      className="hero-sketchbook relative min-h-screen flex items-center justify-center overflow-hidden"
-    >
-      {/* Full-bleed graph-paper background */}
-      <div className="absolute inset-0 bg-grid grid-fade pointer-events-none" />
-      <div className="hero-doodles" aria-hidden="true"><span>✳</span><span>✦</span><span>✧</span><span>hello, internet!</span></div>
+    <section className="relative flex min-h-svh flex-col justify-between pb-10 pt-28">
+      <div className="wrap flex flex-wrap justify-between gap-x-8 gap-y-2">
+        <span className="label-micro">{hero.titleRest}</span>
+        <span className="label-micro inline-flex items-center gap-2.5">
+          <span className="h-1.5 w-1.5 rounded-full bg-accent animate-pulse-dot" />
+          Lubbock, Texas
+        </span>
+      </div>
 
-      {/* Soft ambient glow behind the headline */}
-      <div
-        aria-hidden
-        className="absolute top-[8%] left-1/2 -translate-x-1/2 w-[560px] h-[560px] max-w-[90vw] rounded-full pointer-events-none opacity-[0.07] dark:opacity-[0.12] blur-[100px]"
-        style={{ background: 'radial-gradient(circle, var(--color-fg) 0%, transparent 70%)' }}
-      />
-
-      <div className="relative z-[1] text-center px-6 max-w-[980px] mx-auto pt-[110px] pb-[32px] w-full">
-        {/* Path line */}
-        <motion.div {...fadeUp(0)} className="font-mono text-[0.7rem] text-muted tracking-[0.08em]">
-          ~/sourav/my-little-corner-of-the-internet
-        </motion.div>
-
-        {/* Status badge */}
-        <motion.div {...fadeUp(0.05)} className="mt-4">
-          <span className="inline-flex items-center gap-2 px-4 py-2 rounded-[4px] border border-line bg-card font-mono text-[0.72rem] uppercase tracking-[0.1em] text-body">
-            <span className="w-[7px] h-[7px] rounded-full bg-ok animate-pulse-dot" />
-            {hero.badge}
+      <h1 aria-label={hero.titleAccent} className="display px-4 py-12 text-center text-[clamp(3rem,19vw,19rem)] !leading-[0.84] !tracking-[-0.055em]">
+        {lines.map((line, row) => (
+          <span key={line} aria-hidden="true" className="hero-line">
+            {[...line].map((letter, i) => (
+              <span key={i} className="hero-letter" style={{ animationDelay: `${0.12 * row + 0.05 * i}s` }}>{letter}</span>
+            ))}
           </span>
-        </motion.div>
+        ))}
+      </h1>
 
-        {/* Headline */}
-        <motion.h1
-          {...fadeUp(0.1)}
-          className="mt-8 font-bold leading-[1.05] tracking-[-0.03em] text-[clamp(2.4rem,6.5vw,4.8rem)]"
-        >
-          <span className="block text-fg">{hero.titleAccent}</span>
-          <span className="block text-muted">{hero.titleRest}</span>
-        </motion.h1>
-
-        {/* Subtitle */}
-        <motion.p
-          {...fadeUp(0.2)}
-          className="mt-8 text-body text-[clamp(0.9rem,1.3vw,1.05rem)] leading-[1.8] max-w-[680px] mx-auto"
-        >
-          {hero.subtitle}
-        </motion.p>
-
-        {/* CTAs */}
-        <motion.div {...fadeUp(0.3)} className="mt-12 flex items-center justify-center gap-4 flex-wrap">
-          <Link to="/projects" className="btn-solid min-w-[220px]">View My Work</Link>
-          <Link to="/contact" className="btn-outline">Get In Touch</Link>
-        </motion.div>
-        <LittleFriends />
+      <div className="wrap flex flex-wrap items-end justify-between gap-8">
+        <dl className="flex flex-wrap gap-x-14 gap-y-5">
+          {heroFacts.map((fact) => (
+            <div key={fact.label}>
+              <dt className="label-micro">{fact.label}</dt>
+              <dd className="label-micro mt-1 !text-fg">{fact.value}</dd>
+            </div>
+          ))}
+        </dl>
+        <div className="flex flex-wrap gap-2">
+          <Link to="/projects" className="btn-outline">View work</Link>
+          <Link to="/contact" className="btn-outline">Get in touch</Link>
+        </div>
       </div>
     </section>
   )

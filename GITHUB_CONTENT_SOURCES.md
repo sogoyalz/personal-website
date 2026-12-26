@@ -22,3 +22,12 @@ Public repository metadata is recorded in `src/data/github.json`. This is a date
 - Did not reuse the generated profile image's repository, commit, line-count, or follower totals as current metrics.
 - Hydra's web demo is labeled a recorded snapshot. Doomscroll describes content categories rather than mental states. ReelTogether does not claim validated revenue forecasts or a deployed service.
 - Existing portfolio remains a local project without an established matching public repository; its source link remains unset.
+
+## Update — December 26, 2026
+
+- Replaced the repository snapshot with the repositories public on this date. Repositories that now return 404 were dropped.
+- Added TickTangle, ThinkTrace, Faultline, Chapter Desk, and BlueChip, and rewrote Doomscroll, from each repository's README.
+- BlueChip is public again, so the September note about it no longer applies.
+- Movie Pulse's repository is no longer public; its card stays without a link.
+- EduHaven is no longer marked as a fork by GitHub, but is still labeled as one here because it is a copy of an upstream project.
+- The merged-contributions list was not rechecked.
