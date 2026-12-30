@@ -32,3 +32,10 @@ Public repository metadata is recorded in `src/data/github.json`. This is a date
 - EduHaven is no longer marked as a fork by GitHub, but is still labeled as one here because it is a copy of an upstream project.
 - The merged-contributions list was not rechecked.
 - Later the same day the site was cut to six selected projects, and the full repository list was removed.
+
+## Update — December 30, 2026
+
+- Compared the six selected projects and ReelTogether with their current READMEs, and updated TickTangle, ThinkTrace, Doomscroll, and ReelTogether copy.
+- Added C++, Node.js, Express, and MongoDB to the tech lists, from the profile README and project READMEs.
+- Rechecked the merged-contributions list; it is unchanged.
+- Compared roles, dates, education, and organizations with the LinkedIn profile. Added PostgreSQL, the full LYFE role title, its college visits, and the Career Advancement start date.

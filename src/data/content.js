@@ -1,4 +1,4 @@
-// Portfolio copy. GitHub-backed project details checked 2026-12-26.
+// Portfolio copy. GitHub-backed project details checked 2026-12-30.
 // Public repository metadata and contribution sources live in github.json.
 
 export const socials = [
@@ -9,7 +9,6 @@ export const socials = [
 ]
 
 export const email = 'sourav00goyal@gmail.com'
-export const phone = '+1 806-559-8643'
 export const location = 'Lubbock, TX'
 
 export const hero = {
@@ -38,8 +37,8 @@ export const recognition = [
 
 // "Works perfectly with" marquee.
 export const techMarquee = [
-  'TypeScript', 'Python', 'React', 'Next.js', 'FastAPI', 'SQLAlchemy',
-  'JavaScript', 'Tailwind', 'Git', 'Docker', 'HTML5', 'CSS3',
+  'C++', 'TypeScript', 'Python', 'React', 'Next.js', 'Node.js', 'Express', 'FastAPI',
+  'SQLAlchemy', 'PostgreSQL', 'MongoDB', 'JavaScript', 'Tailwind', 'Git', 'Docker', 'HTML5', 'CSS3',
 ]
 
 export const about = {
@@ -63,7 +62,7 @@ export const about = {
     { value: '1', label: 'Startup Co-Founded' },
     { value: '2028', label: 'Expected Graduation' },
   ],
-  devTools: ['TypeScript', 'JavaScript', 'Python', 'React', 'Next.js', 'FastAPI', 'SQLAlchemy', 'Docker', 'Git', 'Three.js', 'PyTorch'],
+  devTools: ['C++', 'TypeScript', 'JavaScript', 'Python', 'React', 'Next.js', 'Node.js', 'Express', 'FastAPI', 'SQLAlchemy', 'PostgreSQL', 'MongoDB', 'Docker', 'Git', 'Three.js', 'PyTorch'],
   creativeTools: ['Figma', 'Premiere Pro', 'Photoshop', 'After Effects', 'Writing', 'Video'],
 }
 
@@ -71,7 +70,7 @@ export const about = {
 export const skillsBento = [
   {
     title: 'Full-Stack Development',
-    desc: 'Movie discovery, private watchlists, and comparison tools in ReelTogether, using a typed frontend and a Python API.',
+    desc: 'Movie discovery, private watchlists, and group movie-night planning in ReelTogether, using a typed frontend and a Python API.',
     chips: ['Next.js', 'TypeScript', 'FastAPI'],
     size: 'lg',
   },
@@ -95,7 +94,7 @@ export const skillsBento = [
   },
   {
     title: 'Browser Extensions',
-    desc: 'Doomscroll uses local classification and a personal baseline to spot repetitive feed content, with IndexedDB storage and no server.',
+    desc: 'Doomscroll counts Reels, guesses topics on your device, and reminds you at your own limit, with IndexedDB storage and no server.',
     chips: ['Chrome MV3', 'React', 'IndexedDB'],
     size: 'md',
   },
@@ -128,7 +127,7 @@ export const projects = [
     emoji: '⏱️',
     short: 'Replays an exchange order book and traces a late quote back to the work that delayed it.',
     result: 'In one example, sharing a queue makes a quote 2 ns late. With its own queue, it is 2 ns early.',
-    desc: 'An order book replay engine for Nasdaq ITCH 5.0 messages. It compares shared and separate processing queues to show when one instrument’s updates made another’s quote late. The browser demo runs on synthetic sessions.',
+    desc: 'An order book replay engine for Nasdaq ITCH 5.0 messages. It compares shared and separate processing queues to show when one instrument’s updates made another’s quote late. The C++ engine takes a median of 28–41 ns per book update on an Apple M5 with small synthetic books. The browser demo runs on synthetic sessions.',
     tech: ['C++20', 'Multithreading', 'Python', 'JavaScript'],
     link: 'https://ticktangle.vercel.app/',
     linkLabel: 'Live demo',
@@ -154,7 +153,7 @@ export const projects = [
     emoji: '🎙️',
     short: 'Interview practice that replays what you said, wrote, and tested on a single timeline.',
     result: 'You see what a good answer covers only after you have given your own.',
-    desc: 'Technical interview practice that trains the part most coding sites skip: explaining your thinking out loud. Solve in the browser, then replay what you said, wrote, and tested on one timeline. In development; runs locally for now.',
+    desc: 'Technical interview practice that trains the part most coding sites skip: explaining your thinking out loud. Solve in the browser, then replay what you said, wrote, and tested on one timeline. Includes a course, mock interviews, and a weekly plan. Version 0.9.0; runs locally for now.',
     tech: ['React', 'TypeScript', 'FastAPI', 'PostgreSQL'],
     link: null,
     github: 'https://github.com/sogoyalz/thinktrace',
@@ -242,14 +241,14 @@ export const timeline = [
     summary: 'Mentoring students through the LYFE and Career Advancement programs.',
     roles: [
       {
-        title: 'LYFE Mentor',
+        title: 'ConocoPhillips LYFE Mentor',
         date: '2025–26 and 2026–27',
-        desc: 'Mentor underclassmen in engineering through academic support, tailored action plans, and regular one-on-one guidance.',
+        desc: 'Mentor underclassmen in engineering through academic support, tailored action plans, and regular one-on-one guidance. Coordinated college visits with campus tours and presentations.',
         tags: ['Mentoring', 'Engineering', 'Student Success'],
       },
       {
         title: 'Career Advancement Mentor',
-        date: '2026–27',
+        date: 'Sep 2026 — Present',
         desc: 'Serve as a mentor in the Career Advancement Mentor Program, supporting students as they develop career goals and professional skills.',
         tags: ['Career Development', 'Mentoring', 'Professional Growth'],
       },

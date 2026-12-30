@@ -1,4 +1,4 @@
-import { socials, email, phone, location } from '../data/content'
+import { socials, email, location } from '../data/content'
 import Reveal from './ui/Reveal'
 
 export default function Contact({ as: Tag = 'h2', label = 'Contact' }) {
@@ -14,9 +14,7 @@ export default function Contact({ as: Tag = 'h2', label = 'Contact' }) {
             <a href={`mailto:${email}`} className="border-b border-line-strong pb-2 text-[clamp(1.1rem,2.6vw,2.1rem)] tracking-[-0.03em] transition-colors hover:border-accent hover:text-accent">
               {email} <span aria-hidden="true">↗</span>
             </a>
-            <p className="label-micro mt-7">
-              <a href={`tel:${phone.replace(/[^\d+]/g, '')}`} className="hover:text-fg">{phone}</a> · {location}
-            </p>
+            <p className="label-micro mt-7">{location}</p>
           </div>
           <ul className="flex flex-wrap gap-x-7">
             {socials.map((social) => (
