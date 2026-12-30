@@ -59,46 +59,6 @@
   border-radius: 28px;
 }
 
-/* ── Poetry: a warm literary world scoped to .poetry-scope ──
-   Slightly warmer paper + ink than the stark portfolio grays.
-   Paired light/dark values flip with the same .dark class as
-   every other token, so nothing outside this scope is affected. */
-.poetry-scope {
-  --paper: #f7f4ee;         /* warm off-white page */
-  --ink: #2b2622;           /* soft warm-black title ink */
-  --ink-body: #4a433c;      /* warm-gray body ink */
-  --ink-muted: #9a9084;     /* numeral / meta accent */
-  --paper-line: #e4ded3;    /* hairline dividers */
-}
-.dark .poetry-scope {
-  --paper: #0c0b0a;         /* deep warm-charcoal page */
-  --ink: #efe9df;           /* warm bone title ink */
-  --ink-body: #b8ad9f;      /* warm-gray body ink */
-  --ink-muted: #6b6357;     /* numeral / meta accent */
-  --paper-line: rgba(255, 255, 255, 0.10);
-}
-
-/* Quiet, non-mono filter pill for the poetry mood filter. */
-@utility poem-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  font-family: var(--font-serif);
-  font-size: 0.9rem;
-  letter-spacing: 0.01em;
-  color: var(--ink-body);
-  background: transparent;
-  border: 1px solid var(--paper-line);
-  border-radius: 999px;
-  padding: 0.4rem 1rem;
-  cursor: pointer;
-  transition: color 0.18s, background 0.18s, border-color 0.18s;
-}
-.poem-pill:hover {
-  border-color: var(--ink-muted);
-  color: var(--ink);
-}
-
 html {
   color-scheme: light;
   scroll-behavior: smooth;

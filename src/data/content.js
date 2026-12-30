@@ -264,7 +264,7 @@ export const timeline = [
   },
 ]
 
-// Drafts. The Blog page stays unrouted until these can be opened and read.
+// Drafts. Not shown on the site.
 export const posts = [
   {
     id: 1,
