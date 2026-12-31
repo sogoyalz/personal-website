@@ -71,7 +71,7 @@ export const road = [
   { id: 'probe', when: 'Sep 2025', big: 'Zero to one', line: 'co-founding a browser for developers.', body: 'Shipped the site and docs for Probe and opened early access. I left in February 2026, and it is now called Trace.' },
   { id: 'merges', when: 'Oct 2025', big: '6', line: 'pull requests merged.', body: 'One Hacktoberfest, five open-source projects, and a Supercontributor badge.' },
   { id: 'stamps', when: '2025 to 2026', big: 'Honors', line: 'and hackathons.', body: 'HackRice, Hack Hydra, Hacktoberfest, the Dean’s List and the Honors College.' },
-  { id: 'tree', when: 'Fall 2026', big: '55', line: 'students, approximately.', body: 'Grading and office hours for CS 2413, Data Structures. Each node in the tree stands for one student.' },
+  { id: 'tree', when: 'Since Sep 2026', big: '55', line: 'students, approximately.', body: 'Grading and office hours for CS 2413, Data Structures. Each node in the tree stands for one student.' },
   { id: 'open', when: 'Summer 2027', big: 'What’s next', line: 'a software engineering internship.', body: 'I’m open to Summer 2027 roles and happy to talk.' },
 ]
 
@@ -100,18 +100,17 @@ export const techMarquee = [
 ]
 
 export const about = {
-  heading: 'About Me',
   bio: [
-    "I'm Sourav Goyal, a junior Computer Science student at Texas Tech University's Whitacre College of Engineering, with minors in Artificial Intelligence and Mathematics. I'm a first-generation and Honors College student, and I was the undergraduate grader for CS 2413 — Data Structures in Fall 2026.",
+    "I'm Sourav Goyal, a junior Computer Science student at Texas Tech University's Whitacre College of Engineering, with minors in Artificial Intelligence and Mathematics. I'm a first-generation and Honors College student, and I'm an undergraduate grader for CS 2413 — Data Structures.",
     "My recent projects include TickTangle, which replays an order book to explain late quotes; ThinkTrace, a place to practice technical interviews out loud; and Faultline, which tests trading bots against exchange failures. I work across TypeScript, React, Python, FastAPI, and C++, with an interest in the details that make a tool trustworthy.",
     "I also contribute to open source, from Juno’s frontend to Python utilities and community websites. Outside of work, I enjoy film and writing poetry.",
     "I'm currently seeking a Summer 2027 software engineering internship where I can contribute to a real development team while continuing to grow as an engineer.",
   ],
   facts: [
-    { emoji: '🎓', title: 'Texas Tech University', sub: 'B.S. Computer Science · Junior' },
-    { emoji: '🧠', title: 'AI & Math Minors', sub: 'Whitacre College of Engineering' },
-    { emoji: '🏅', title: "Dean's Honor List", sub: '3.70 GPA · Honors College' },
-    { emoji: '🌐', title: 'Open Source', sub: 'Hacktoberfest 2025 Supercontributor' },
+    { title: 'Texas Tech University', sub: 'B.S. Computer Science · Junior' },
+    { title: 'AI & Math Minors', sub: 'Whitacre College of Engineering' },
+    { title: "Dean's Honor List", sub: '3.70 GPA · Honors College' },
+    { title: 'Open Source', sub: 'Hacktoberfest 2025 Supercontributor' },
   ],
   // Headline metrics rendered as a stats bar.
   stats: [
@@ -130,49 +129,41 @@ export const skillsBento = [
     title: 'Full-Stack Development',
     desc: 'Movie discovery, private watchlists, and group movie-night planning in ReelTogether, using a typed frontend and a Python API.',
     chips: ['Next.js', 'TypeScript', 'FastAPI'],
-    size: 'lg',
   },
   {
     title: 'APIs & Data',
     desc: 'Provider metadata ingestion, database migrations, and background jobs with FastAPI, SQLAlchemy, and Alembic.',
     chips: ['Python', 'SQLAlchemy', 'Alembic'],
-    size: 'md',
   },
   {
     title: 'Graphs & Supply Chains',
     desc: 'Hydra Blast Radius models npm dependencies and shared publish rights to explore package exposure through graph traversal.',
     chips: ['HydraDB', 'JavaScript', 'Graphs'],
-    size: 'md',
   },
   {
     title: 'Open Source',
     desc: 'Merged contributions to Juno, Python mini projects, a YouTube download manager, and Hacktoberfest community websites.',
     chips: ['Juno', 'Python', 'Hacktoberfest'],
-    size: 'md',
   },
   {
     title: 'Browser Extensions',
     desc: 'Doomscroll counts Reels, guesses topics on your device, and reminds you at your own limit, with IndexedDB storage and no server.',
     chips: ['Chrome MV3', 'React', 'IndexedDB'],
-    size: 'md',
   },
   {
     title: 'Hackathons',
     desc: 'Contributed the NeuroSole landing page at HackRice and built Hydra Blast Radius for Hack Hydra 2026, Track 2A.',
     chips: ['HackRice', 'Hack Hydra'],
-    size: 'md',
   },
   {
     title: 'Leadership & Mentoring',
-    desc: 'Supported roughly 55 Data Structures students as an undergraduate grader, and mentor students through LYFE and Career Advancement programs.',
+    desc: 'Support roughly 55 Data Structures students as an undergraduate grader, and mentor students through LYFE and Career Advancement programs.',
     chips: ['CS 2413 Grader', 'LYFE Mentor', 'Career Mentor'],
-    size: 'md',
   },
   {
     title: 'Design & Content',
     desc: 'A creative background in design, video, and writing that sharpens my sense for user experience.',
     chips: ['Figma', 'Premiere'],
-    size: 'md',
   },
 ]
 
@@ -182,7 +173,6 @@ export const projects = [
     id: 'ticktangle',
     title: 'TickTangle',
     tag: 'Trading Systems',
-    emoji: '⏱️',
     short: 'Replays an exchange order book and traces a late quote back to the work that delayed it.',
     result: 'In one example, sharing a queue makes a quote 2 ns late. With its own queue, it is 2 ns early.',
     desc: 'An order book replay engine for Nasdaq ITCH 5.0 messages. It compares shared and separate processing queues to show when one instrument’s updates made another’s quote late. The C++ engine takes a median of 28–41 ns per book update on an Apple M5 with small synthetic books. The browser demo runs on synthetic sessions.',
@@ -195,7 +185,6 @@ export const projects = [
     id: 'hydra-blast-radius',
     title: 'Hydra Blast Radius',
     tag: 'Hackathon',
-    emoji: '🕸️',
     short: 'Shows which npm packages an attacker could reach after compromising just one of them.',
     result: 'In the demo data, body-parser exposes 1 package through dependencies, but 36 once shared publish rights are counted.',
     desc: 'Maps npm dependencies and shared maintainer publish rights in HydraDB to show which packages a compromise could reach. Built for Hack Hydra 2026, Track 2A. The browser demo explores a recorded graph snapshot.',
@@ -208,7 +197,6 @@ export const projects = [
     id: 'thinktrace',
     title: 'ThinkTrace',
     tag: 'Full Stack',
-    emoji: '🎙️',
     short: 'Interview practice that replays what you said, wrote, and tested on a single timeline.',
     result: 'You see what a good answer covers only after you have given your own.',
     desc: 'Technical interview practice that trains the part most coding sites skip: explaining your thinking out loud. Solve in the browser, then replay what you said, wrote, and tested on one timeline. Includes a course, mock interviews, and a weekly plan. Version 0.9.0; runs locally for now.',
@@ -220,7 +208,6 @@ export const projects = [
     id: 'faultline',
     title: 'Faultline',
     tag: 'Developer Tool',
-    emoji: '⚡',
     short: 'Breaks a fake exchange on purpose to prove whether a trading bot can cope.',
     result: 'In the lost-reply test, the naive sample bot places duplicate orders. The careful one passes every check.',
     desc: 'Correctness testing for trading bots. Runs a bot against a local fake exchange, injects repeatable failures such as lost acknowledgements and frozen prices, and points to the exact events behind each failed check.',
@@ -232,7 +219,6 @@ export const projects = [
     id: 'doomscroll',
     title: 'Doomscroll',
     tag: 'Browser Extension',
-    emoji: '🌱',
     short: 'Counts the Reels you watch and steps in at a limit you choose. Nothing leaves your device.',
     result: 'A Reel counts after 250 ms of focused time, and the clock stops when you walk away.',
     desc: 'A Chrome extension that counts the Instagram Reels you watch and reminds you at a limit you choose. It also guesses topics from captions and hashtags. Everything stays on your device, with no server or telemetry.',
@@ -245,7 +231,6 @@ export const projects = [
     id: 'bluechip',
     title: 'BlueChip',
     tag: 'Full Stack',
-    emoji: '📈',
     short: 'Live crypto market data and real order handling on a sandbox exchange, with test funds only.',
     result: 'Prices stream live from Gemini to the browser, and switch to polling if the stream drops.',
     desc: 'A crypto trading platform with live market data, order book depth, and orders placed on Gemini’s sandbox exchange. Test funds only, never real money. The free host sleeps, so the first load can take a minute.',
@@ -259,11 +244,11 @@ export const projects = [
 export const timeline = [
   {
     featured: true,
-    date: 'Sep 1 — Dec 22, 2026',
+    date: 'Sep 2026 — Present',
     title: 'Undergraduate Grader — CS 2413 Data Structures',
     org: 'Texas Tech University · Department of Computer Science',
-    desc: 'Supported approximately 55 students across lecture and lab sections. Graded coursework, held office hours, helped students with course material, prepared assessment questions, and assisted with Canvas course materials.',
-    summary: 'Graded coursework and supported approximately 55 CS 2413 students across lecture and lab sections.',
+    desc: 'Support approximately 55 students across lecture and lab sections. Grade coursework, hold office hours, help students with course material, prepare assessment questions, and assist with Canvas course materials.',
+    summary: 'Grade coursework and support approximately 55 CS 2413 students across lecture and lab sections.',
     tags: ['Data Structures', 'Grading', 'Student Support', 'Canvas'],
   },
   {

@@ -191,9 +191,6 @@ html[data-intro] .hero-letter { animation-play-state: paused; }
   -webkit-text-stroke: 1px var(--color-line-strong);
 }
 
-.work-track { scrollbar-width: none; }
-.work-track::-webkit-scrollbar { display: none; }
-
 @media (prefers-reduced-motion: reduce) {
   .animate-pulse-dot,
   .hero-letter { animation: none; }
