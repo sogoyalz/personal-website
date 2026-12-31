@@ -12,7 +12,7 @@
   --color-muted: #66645d;
   --color-line: rgba(19, 19, 17, 0.16);
   --color-line-strong: rgba(19, 19, 17, 0.34);
-  --color-accent: #4a6a2c;
+  --color-accent: #7d5a00;
 
   --font-sans: 'Archivo', ui-sans-serif, system-ui, sans-serif;
   --font-mono: 'Geist Mono', ui-monospace, 'SF Mono', monospace;
@@ -27,15 +27,15 @@
 }
 
 .dark {
-  --color-surface: #101110;
-  --color-card: #171816;
-  --color-card-hover: #1e201c;
-  --color-fg: #eeece5;
-  --color-body: #aaa89f;
-  --color-muted: #8b8981;
-  --color-line: rgba(238, 236, 229, 0.14);
-  --color-line-strong: rgba(238, 236, 229, 0.32);
-  --color-accent: #b4d982;
+  --color-surface: #0f0f10;
+  --color-card: #161617;
+  --color-card-hover: #1e1e20;
+  --color-fg: #f0ede7;
+  --color-body: #aaa8a3;
+  --color-muted: #8b8985;
+  --color-line: rgba(240, 237, 231, 0.13);
+  --color-line-strong: rgba(240, 237, 231, 0.32);
+  --color-accent: #ffd21f;
 }
 
 /* A sheet of paper laid over the page: light tokens in both themes. */
@@ -48,7 +48,7 @@
   --color-muted: #66645d;
   --color-line: rgba(19, 19, 17, 0.16);
   --color-line-strong: rgba(19, 19, 17, 0.34);
-  --color-accent: #4a6a2c;
+  --color-accent: #7d5a00;
   background: var(--color-surface);
   color: var(--color-fg);
   border-radius: 28px;
@@ -183,6 +183,12 @@ body {
 html[data-intro] .hero-letter { animation-play-state: paused; }
 @keyframes letter-rise {
   from { transform: translateY(110%); font-weight: 400; font-stretch: 100%; }
+}
+
+/* The second marquee row: letters drawn as outlines. */
+.outlined {
+  color: transparent;
+  -webkit-text-stroke: 1px var(--color-line-strong);
 }
 
 .work-track { scrollbar-width: none; }

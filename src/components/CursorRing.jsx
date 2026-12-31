@@ -31,7 +31,9 @@ export default function CursorRing() {
   if (!enabled) return null
   return (
     <motion.div aria-hidden="true" style={{ x: springX, y: springY }} className="pointer-events-none fixed left-0 top-0 z-[90]">
-      <div className={`-ml-5 -mt-5 h-10 w-10 rounded-full border border-accent transition duration-300 ${mode === 'hidden' ? 'scale-0' : mode === 'over' ? 'scale-125 bg-accent/15' : 'scale-50 opacity-60'}`} />
+      <div className={`-ml-5 -mt-5 grid h-10 w-10 place-items-center rounded-full border transition duration-300 ${mode === 'hidden' ? 'scale-0' : mode === 'over' ? 'scale-125 border-accent bg-accent/15' : 'scale-90 border-muted'}`}>
+        <span className={`h-1 w-1 rounded-full ${mode === 'over' ? 'bg-accent' : 'bg-fg'}`} />
+      </div>
     </motion.div>
   )
 }

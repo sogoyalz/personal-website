@@ -2,12 +2,13 @@ import { useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { motion, useMotionValueEvent, useReducedMotion, useScroll } from 'framer-motion'
 import { projects } from '../data/content'
+import { scenes } from '../data/scenes'
 import { glideTo } from '../lib/smoothScroll'
 import ProjectCard from './ProjectCard'
 import ProjectScene from './ProjectScene'
 import SectionHeader from './ui/SectionHeader'
 
-const title = <>Selected <em>projects</em></>
+const title = <>Things I’ve <em>built</em></>
 
 // Without motion the same projects are a plain grid.
 function StaticWork() {
@@ -47,7 +48,7 @@ function PinnedWork() {
 
         <div className="wrap mt-4 grid min-h-0 flex-1 gap-x-14 gap-y-4 lg:mt-5 max-lg:grid-rows-[minmax(0,1fr)_auto] lg:grid-cols-[1fr_1.15fr]">
           <div className="relative min-h-0 overflow-hidden rounded-[18px] border border-line bg-card/70 lg:order-2">
-            <ProjectScene key={project.id} id={project.id} />
+            <ProjectScene key={project.id} draw={scenes[project.id]} />
           </div>
           <motion.article key={project.id} initial={{ opacity: 0, y: 28 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }} className="self-center max-lg:min-h-[225px]">
             <p className="label-micro !text-accent">{project.tag}</p>

@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
 import { NavLink, Link } from 'react-router-dom'
-import { motion, useScroll } from 'framer-motion'
 import { navLinks } from '../data/content'
 import { lockScroll, unlockScroll } from '../lib/smoothScroll'
 import ThemeToggle from './ThemeToggle'
@@ -8,9 +7,8 @@ import ThemeToggle from './ThemeToggle'
 export default function Navbar() {
   const [open, setOpen] = useState(false)
   const [hidden, setHidden] = useState(false)
-  const [scrolled, setScrolled] = useState(false)
-  const { scrollYProgress } = useScroll()
   const menuButtonRef = useRef(null)
+  const percentRef = useRef(null)
 
   useEffect(() => {
     if (!open) return undefined
@@ -28,12 +26,15 @@ export default function Navbar() {
     }
   }, [open])
 
-  // Step aside while reading down the page; return on the way back up.
+  // The links step aside while reading down the page; the name and the
+  // scroll counter stay.
   useEffect(() => {
     let last = window.scrollY
     const onScroll = () => {
       const y = window.scrollY
-      setScrolled(y > 40)
+      const room = document.documentElement.scrollHeight - window.innerHeight
+      const percent = room > 0 ? Math.min(100, Math.max(0, Math.round((y / room) * 100))) : 0
+      percentRef.current.textContent = `${String(percent).padStart(3, '0')}%`
       if (Math.abs(y - last) < 6) return
       setHidden(y > last && y > 160)
       last = y
@@ -45,25 +46,27 @@ export default function Navbar() {
   return (
     <>
       <header
-        className={`fixed inset-x-0 top-0 z-50 border-b transition duration-500 focus-within:translate-y-0 ${scrolled && !open ? 'border-line bg-surface/90 backdrop-blur-md' : 'border-transparent'} ${hidden && !open ? '-translate-y-full' : ''}`}
+        // Difference blending keeps the bar readable over dark and paper sections.
+        className="pointer-events-none fixed inset-x-0 top-0 z-50 text-[#f0ede7] mix-blend-difference [&_a]:pointer-events-auto [&_button]:pointer-events-auto"
       >
         <nav aria-label="Primary" className="wrap flex h-[72px] items-center justify-between">
-          <Link to="/" onClick={() => setOpen(false)} className="label-micro py-3 !text-inherit">
-            Sourav Goyal
+          <Link to="/" onClick={() => setOpen(false)} className={`label-micro py-3 !text-inherit transition-opacity duration-500 focus-visible:opacity-100 ${hidden && !open ? 'max-lg:opacity-0' : ''}`}>
+            Sourav Goyal<sup className="ml-1 text-[0.5rem]">©{String(new Date().getFullYear()).slice(2)}</sup>
           </Link>
-          <ul className="flex items-center gap-8 max-lg:hidden">
-            {navLinks.map((link) => (
+          <ul className={`flex items-center gap-8 transition duration-500 focus-within:translate-y-0 focus-within:opacity-100 max-lg:hidden ${hidden ? '-translate-y-10 opacity-0' : ''}`}>
+            {navLinks.map((link, i) => (
               <li key={link.to}>
                 <NavLink
                   to={`/${link.to}`}
                   className={({ isActive }) => `label-micro border-b py-1.5 !text-inherit transition-opacity hover:opacity-100 ${isActive ? 'border-current' : 'border-transparent opacity-70'}`}
                 >
-                  {link.label}
+                  <sup aria-hidden="true" className="mr-1 text-[0.5rem]">{String(i + 1).padStart(2, '0')}</sup>{link.label}
                 </NavLink>
               </li>
             ))}
           </ul>
           <div className="flex items-center gap-2">
+            <span ref={percentRef} aria-hidden="true" className="label-micro !text-inherit tabular-nums">000%</span>
             <ThemeToggle />
             <button
               ref={menuButtonRef}
@@ -78,8 +81,6 @@ export default function Navbar() {
           </div>
         </nav>
       </header>
-
-      <motion.div aria-hidden="true" style={{ scaleX: scrollYProgress }} className="fixed inset-x-0 top-0 z-[60] h-0.5 origin-left bg-accent" />
 
       {open && (
         <div id="mobile-navigation" data-lenis-prevent className="fixed inset-0 z-40 flex items-center overflow-y-auto bg-surface pt-[72px] lg:hidden">

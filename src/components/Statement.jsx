@@ -1,7 +1,7 @@
 import { useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
-import { statement } from '../data/content'
+import { statement, statementFacts } from '../data/content'
 
 const words = statement.split(' ').map((raw) => {
   const [, before, accent, after] = raw.match(/^([^*]*)(?:\*([^*]+)\*)?(.*)$/)
@@ -15,7 +15,7 @@ function Word({ word, progress, start, end, still }) {
   return (
     <motion.span style={{ opacity: still ? 1 : opacity }}>
       {word.before}
-      {word.accent && <em className="font-serif text-[1.08em] text-accent">{word.accent}</em>}
+      {word.accent && <em className="font-serif text-[1.08em] font-normal">{word.accent}</em>}
       {word.after}{' '}
     </motion.span>
   )
@@ -31,12 +31,20 @@ export default function Statement() {
     <section ref={ref} data-field="graph" className={still ? 'py-28' : 'h-[230svh]'} aria-label="About">
       <div className={`wrap flex flex-col items-start justify-center ${still ? '' : 'sticky top-0 h-svh'}`}>
         <span className="label-micro">(01) About</span>
-        <p className="mt-10 max-w-[19ch] text-[clamp(2.3rem,6vw,5.6rem)] font-semibold leading-[1.02] tracking-[-0.04em]">
+        <p className="mt-10 text-[clamp(2.1rem,6vw,5.9rem)] font-medium leading-[1.03] tracking-[-0.04em]">
           {words.map((word, i) => (
             <Word key={i} word={word} progress={scrollYProgress} start={0.05 + (i / words.length) * 0.75} end={0.05 + ((i + 1) / words.length) * 0.75} still={still} />
           ))}
         </p>
-        <Link to="/about" className="btn-outline mt-14">More about me →</Link>
+        <dl className="mt-14 grid w-full grid-cols-4 gap-x-6 gap-y-5 max-lg:mt-10 max-lg:grid-cols-2">
+          {statementFacts.map((fact) => (
+            <div key={fact.label}>
+              <dt className="label-micro">{fact.label}</dt>
+              <dd className="label-micro mt-1.5 !text-fg">{fact.value}</dd>
+            </div>
+          ))}
+        </dl>
+        <Link to="/about" className="btn-outline mt-10">More about me →</Link>
       </div>
     </section>
   )

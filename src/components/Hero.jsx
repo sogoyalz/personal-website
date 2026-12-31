@@ -21,8 +21,7 @@ export default function Hero() {
   const edge = still ? undefined : { opacity: edgeOpacity, visibility: edgeVisibility }
 
   return (
-    <section ref={ref} className={still ? 'relative' : 'relative h-[210svh]'}>
-      {!still && <div data-field="sphere" className="absolute inset-x-0 top-[70svh] h-[90svh]" />}
+    <section ref={ref} data-field="sphere" data-fly={still ? undefined : ''} className={still ? 'relative' : 'relative h-[240svh]'}>
       <div className="sticky top-0 flex h-svh min-h-[560px] flex-col justify-between overflow-hidden pb-10 pt-28">
         <motion.div style={edge} className="wrap flex flex-wrap justify-between gap-x-8 gap-y-2">
           <span className="label-micro">{hero.titleRest}</span>
@@ -32,7 +31,7 @@ export default function Hero() {
           </span>
         </motion.div>
 
-        <motion.h1 ref={nameRef} style={still ? undefined : { scale, opacity: nameOpacity }} aria-label={hero.titleAccent} className="display pointer-events-none px-4 py-8 text-center text-[clamp(3rem,19vw,19rem)] !leading-[0.84] !tracking-[-0.055em]">
+        <motion.h1 ref={nameRef} style={still ? undefined : { scale, opacity: nameOpacity }} aria-label={hero.titleAccent} className="display pointer-events-none px-4 py-8 text-center text-[clamp(3rem,17.5vw,17.5rem)] !leading-[0.84] !tracking-[-0.055em]">
           {lines.map((line, row) => (
             <span key={line} aria-hidden="true" className="hero-line">
               {[...line].map((letter, i) => (

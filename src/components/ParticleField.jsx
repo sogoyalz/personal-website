@@ -2,10 +2,13 @@ import { useEffect, useRef } from 'react'
 import { useLocation } from 'react-router-dom'
 import { useTheme } from '../context/ThemeContext'
 
-// Fixed particle backdrop. A section can claim it with data-field="graph",
-// "wave", "sphere" or "spiral"; the particles drift into that shape while the section
-// crosses the middle of the screen, and back to open space otherwise.
+// Fixed particle backdrop, drawn on the GPU. A section can claim it with
+// data-field="sphere", "graph", "wave" or "spiral"; the particles drift into
+// that shape while the section crosses the middle of the screen, and back to
+// open space otherwise. With data-fly, scrolling the section flies the camera
+// through the shape.
 
+const SHAPES = ['field', 'sphere', 'graph', 'wave', 'spiral']
 const TAU = Math.PI * 2
 const between = (min, max) => min + Math.random() * (max - min)
 
@@ -29,43 +32,112 @@ function makeGraph() {
   return { nodes, edges }
 }
 
+// Eleven floats each: traits (depth, phase, accent), field, sphere, graph, spiral.
+const LAYOUT = [['traits', 3], ['field', 2], ['sphere', 2], ['graph', 2], ['spiral', 2]]
+const STRIDE = 11
+
 function makeParticles(count) {
   const { nodes, edges } = makeGraph()
-  const particles = Array.from({ length: count }, (_, i) => {
-    const depth = Math.random()
-
+  const data = new Float32Array(count * STRIDE)
+  for (let i = 0; i < count; i++) {
     let graph
     if (i % 5 < 2) {
       const [x, y] = nodes[i % nodes.length]
       const a = between(0, TAU)
-      const r = Math.random() ** 2 * 0.06
+      const r = Math.random() ** 2 * 0.07
       graph = [x + Math.cos(a) * r, y + Math.sin(a) * r]
     } else {
       const [from, to] = edges[i % edges.length]
       const t = Math.random()
-      graph = [0, 1].map((k) => nodes[from][k] + (nodes[to][k] - nodes[from][k]) * t + between(-0.006, 0.006))
+      graph = [0, 1].map((k) => nodes[from][k] + (nodes[to][k] - nodes[from][k]) * t + between(-0.012, 0.012))
     }
-
-    const arm = ((i % 3) / 3) * TAU
     const reach = Math.sqrt(Math.random())
-    const twist = arm + reach * 4.2 + between(-0.3, 0.3) * (1.2 - reach)
-
-    return {
-      depth,
-      accent: Math.random() < 0.12,
-      phase: between(0, TAU),
-      field: [between(-1.1, 1.1), between(-1.1, 1.1)],
-      wave: [between(-1.15, 1.15), between(-1, 1)],
-      graph,
-      sphere: [between(0, TAU), Math.acos(between(-1, 1))],
-      spiral: [Math.cos(twist) * reach * 1.15, Math.sin(twist) * reach * 0.62],
-      x: null,
-      y: null,
-    }
-  })
-  // Draw order groups by colour, so fillStyle changes only once per frame.
-  return particles.sort((a, b) => a.accent - b.accent)
+    const twist = ((i % 3) / 3) * TAU + reach * 4.2 + between(-0.3, 0.3) * (1.2 - reach)
+    data.set([
+      Math.random(), between(0, TAU), Math.random() < 0.1 ? 1 : 0,
+      between(-1.1, 1.1), between(-1.1, 1.1),
+      between(0, TAU), Math.acos(between(-1, 1)),
+      ...graph,
+      Math.cos(twist) * reach * 1.15, Math.sin(twist) * reach * 1.0,
+    ], i * STRIDE)
+  }
+  return data
 }
+
+const VERTEX = `
+precision highp float;
+attribute vec3 traits;
+attribute vec2 field, sphere, graph, spiral;
+uniform vec2 size, pointer;
+uniform float time, scroll, fly, ratio, strength;
+uniform float early[5], late[5];
+varying float alpha, accent;
+
+vec2 turned(vec2 p, float a) {
+  return vec2(p.x * cos(a) - p.y * sin(a), p.x * sin(a) + p.y * cos(a));
+}
+
+void main() {
+  float depth = traits.x;
+  float w[5];
+  for (int i = 0; i < 5; i++) w[i] = mix(late[i], early[i], depth);
+
+  // Scroll parallax, wrapped so the open field never runs out.
+  float drift = mod(field.y - scroll * (0.08 + depth * 0.3) + 1.1, 2.2) - 1.1;
+  vec2 open = vec2(field.x, drift) * size * 0.5;
+
+  // A turning ball seen by a camera that can move into it.
+  float around = sphere.x + time * 0.12;
+  float shell = 1.0 + (depth - 0.5) * 0.16;
+  vec3 ball = vec3(sin(sphere.y) * cos(around), cos(sphere.y), sin(sphere.y) * sin(around)) * shell;
+  float away = mix(3.2, 0.1, fly) - ball.z;
+  float near = 3.2 / max(away, 0.12);
+  vec2 globe = ball.xy * near * min(size.x, size.y) * 0.45;
+  float seen = smoothstep(0.12, 0.5, away) * mix(0.35, 1.0, smoothstep(-1.0, 0.7, ball.z));
+
+  vec2 net = turned(graph, time * 0.02) * max(size.x, size.y) * 0.42;
+
+  float lift = sin(field.x * 3.2 + time * 0.25) * 0.2 + sin(field.x * 7.0 - time * 0.18 + field.y * 2.0) * 0.05;
+  vec2 wave = vec2(field.x * 0.52 * size.x, (0.05 + lift + field.y * (0.06 + 0.2 * field.x * field.x)) * size.y);
+
+  vec2 galaxy = turned(spiral, time * 0.05) * max(size.x, size.y) * vec2(0.5, 0.31);
+
+  vec2 at = open * w[0] + globe * w[1] + net * w[2] + wave * w[3] + galaxy * w[4];
+  at += pointer * depth * 26.0;
+  gl_Position = vec4(at.x / size.x * 2.0, -at.y / size.y * 2.0, 0.0, 1.0);
+
+  float grown = mix(1.0, clamp(near, 0.7, 4.0), w[1]);
+  gl_PointSize = (1.2 + depth * depth * depth * 1.8) * grown * ratio;
+  // Shapes sit behind text, so open space and the wave stay quiet.
+  float level = w[0] * 0.22 + w[1] * seen * 1.35 + w[2] * 0.5 + w[3] * 0.32 + w[4] * 0.75;
+  alpha = strength * level * (0.3 + depth * 0.6) * (0.8 + 0.2 * sin(time + traits.y));
+  accent = traits.z;
+}`
+
+const FRAGMENT = `
+precision mediump float;
+uniform vec3 base, highlight;
+varying float alpha, accent;
+void main() {
+  float edge = 1.0 - smoothstep(0.3, 0.5, length(gl_PointCoord - 0.5));
+  float a = alpha * edge;
+  gl_FragColor = vec4(mix(base, highlight, accent) * a, a);
+}`
+
+function link(gl) {
+  const program = gl.createProgram()
+  for (const [type, source] of [[gl.VERTEX_SHADER, VERTEX], [gl.FRAGMENT_SHADER, FRAGMENT]]) {
+    const shader = gl.createShader(type)
+    gl.shaderSource(shader, source)
+    gl.compileShader(shader)
+    gl.attachShader(program, shader)
+    gl.deleteShader(shader)
+  }
+  gl.linkProgram(program)
+  return gl.getProgramParameter(program, gl.LINK_STATUS) ? program : null
+}
+
+const toRgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255)
 
 export default function ParticleField() {
   const canvasRef = useRef(null)
@@ -74,93 +146,83 @@ export default function ParticleField() {
 
   useEffect(() => {
     const canvas = canvasRef.current
-    const ctx = canvas.getContext('2d')
-    if (!ctx) return undefined
+    const gl = canvas.getContext('webgl', { antialias: false, powerPreference: 'low-power' })
+    const program = gl && link(gl)
+    // The backdrop is decoration; without WebGL the page simply has none.
+    if (!program) return undefined
 
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const small = window.innerWidth < 700
+    const count = small ? 7000 : 22000
     const styles = getComputedStyle(document.documentElement)
-    const base = styles.getPropertyValue('--color-fg').trim()
-    const accent = styles.getPropertyValue('--color-accent').trim()
+    const color = (name) => toRgb(styles.getPropertyValue(name).trim())
+
+    gl.useProgram(program)
+    const buffer = gl.createBuffer()
+    gl.bindBuffer(gl.ARRAY_BUFFER, buffer)
+    gl.bufferData(gl.ARRAY_BUFFER, makeParticles(count), gl.STATIC_DRAW)
+    let offset = 0
+    for (const [name, width] of LAYOUT) {
+      const place = gl.getAttribLocation(program, name)
+      gl.enableVertexAttribArray(place)
+      gl.vertexAttribPointer(place, width, gl.FLOAT, false, STRIDE * 4, offset * 4)
+      offset += width
+    }
+    gl.enable(gl.BLEND)
+    gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA)
+
+    const at = (name) => gl.getUniformLocation(program, name)
+    const uniforms = Object.fromEntries(['size', 'pointer', 'time', 'scroll', 'fly', 'ratio', 'strength', 'early', 'late'].map((name) => [name, at(name)]))
+    gl.uniform3fv(at('base'), color('--color-fg'))
+    gl.uniform3fv(at('highlight'), color('--color-accent'))
     // Inner pages are mostly text, and phones put text over most of the
     // field, so the backdrop stays quieter there.
-    const strength = (theme === 'dark' ? 1 : 0.8) * (pathname === '/' ? 1 : 0.4) * (window.innerWidth < 700 ? 0.55 : 1)
+    gl.uniform1f(uniforms.strength, (theme === 'dark' ? 1 : 0.85) * (pathname === '/' ? 1 : 0.6) * (small ? 0.7 : 1))
 
-    let width, height, particles, frame
+    let width, height, frame
     let last = 0
-    let shape = 'field'
+    let fly = 0
+    let shape = 0
     const pointer = { x: 0, y: 0, tx: 0, ty: 0 }
 
     const pickShape = () => {
       const middle = window.innerHeight / 2
-      const active = [...document.querySelectorAll('[data-field]')].find((el) => {
-        const { top, bottom } = el.getBoundingClientRect()
-        return top < middle && bottom > middle
-      })
-      shape = active?.dataset.field ?? 'field'
+      shape = 0
+      for (const el of document.querySelectorAll('[data-field]')) {
+        const box = el.getBoundingClientRect()
+        if (box.top >= middle || box.bottom <= middle) continue
+        shape = SHAPES.indexOf(el.dataset.field)
+        const room = box.height - window.innerHeight
+        fly = 'fly' in el.dataset && room > 0 ? Math.min(1, Math.max(0, -box.top / room)) : 0
+        break
+      }
     }
-
-    const target = (p, time) => {
-      const [u, v] = p[shape]
-      if (shape === 'wave') {
-        const lift = Math.sin(u * 3.2 + time * 0.25) * 0.2 + Math.sin(u * 7 - time * 0.18 + v * 2) * 0.05
-        return [width / 2 + u * width * 0.5, height * 0.55 + (lift + v * (0.06 + 0.2 * u * u)) * height]
-      }
-      if (shape === 'field') {
-        // Scroll parallax, wrapped so the field never runs out.
-        const drift = v - (window.scrollY / height) * (0.08 + p.depth * 0.3)
-        const wrapped = ((((drift + 1.1) % 2.2) + 2.2) % 2.2) - 1.1
-        return [width / 2 + u * width * 0.5, height / 2 + wrapped * height * 0.5]
-      }
-      if (shape === 'sphere') {
-        // u is longitude, v is latitude; the ball turns slowly.
-        const radius = Math.min(width, height) * 0.44
-        return [
-          width / 2 + Math.sin(v) * Math.cos(u + time * 0.15) * radius,
-          height / 2 + Math.cos(v) * radius,
-        ]
-      }
-      const turn = time * (shape === 'spiral' ? 0.05 : 0.02)
-      const scale = Math.max(width, height) * (shape === 'spiral' ? 0.5 : 0.42)
-      const ratio = shape === 'spiral' ? 0.62 : 1
-      const y = v / ratio
-      return [
-        width / 2 + (u * Math.cos(turn) - y * Math.sin(turn)) * scale,
-        height / 2 + (u * Math.sin(turn) + y * Math.cos(turn)) * scale * ratio,
-      ]
-    }
+    // Without motion the backdrop is a still, open field.
+    if (!reduced) pickShape()
+    // Two sets of weights at different speeds, so particles do not move as one.
+    const early = SHAPES.map((_, i) => Number(i === shape))
+    const late = [...early]
 
     const draw = (now) => {
+      if (!reduced) pickShape()
       const time = now / 1000
-      // Time-based easing, so shapes form at the same speed at any frame rate.
       const elapsed = Math.min(time - last, 0.1)
       last = time
+      for (const [weights, speed] of [[early, 4], [late, 1.8]]) {
+        const ease = 1 - Math.exp(-elapsed * speed)
+        weights.forEach((value, i) => { weights[i] = value + (Number(i === shape) - value) * ease })
+      }
       pointer.x += (pointer.tx - pointer.x) * 0.05
       pointer.y += (pointer.ty - pointer.y) * 0.05
-      ctx.clearRect(0, 0, width, height)
-      ctx.fillStyle = base
-      let inAccent = false
-      // The wave sits behind small text, so keep it quieter.
-      const level = strength * (shape === 'wave' ? 0.55 : 1)
-      for (const p of particles) {
-        if (p.accent && !inAccent) {
-          ctx.fillStyle = accent
-          inAccent = true
-        }
-        const [tx, ty] = target(p, time)
-        // Snap on the first frame and when a parallax wrap crosses the screen.
-        if (p.x === null || (shape === 'field' && Math.abs(ty - p.y) > height * 0.9)) {
-          p.x = tx
-          p.y = ty
-        }
-        const ease = 1 - Math.exp(-elapsed * (2 + p.depth * 3))
-        p.x += (tx - p.x) * ease
-        p.y += (ty - p.y) * ease
-        const size = 0.9 + p.depth ** 3 * 1.9
-        ctx.globalAlpha = level * (0.35 + p.depth * 0.55) * (0.8 + 0.2 * Math.sin(time + p.phase))
-        ctx.fillRect(p.x + pointer.x * p.depth * 24, p.y + pointer.y * p.depth * 24, size, size)
-      }
+      gl.uniform1fv(uniforms.early, early)
+      gl.uniform1fv(uniforms.late, late)
+      gl.uniform2f(uniforms.pointer, pointer.x, pointer.y)
+      gl.uniform1f(uniforms.time, time % 10000)
+      gl.uniform1f(uniforms.scroll, window.scrollY / height)
+      gl.uniform1f(uniforms.fly, fly)
+      gl.clear(gl.COLOR_BUFFER_BIT)
+      gl.drawArrays(gl.POINTS, 0, count)
     }
-
     const loop = (now) => {
       draw(now)
       frame = requestAnimationFrame(loop)
@@ -171,15 +233,14 @@ export default function ParticleField() {
       else if (!document.hidden) frame = requestAnimationFrame(loop)
     }
     const resize = () => {
-      // Mobile browser bars change only the height; don't reseed for those.
-      const reseed = width !== window.innerWidth
       const ratio = Math.min(window.devicePixelRatio || 1, 2)
       width = window.innerWidth
       height = window.innerHeight
       canvas.width = width * ratio
       canvas.height = height * ratio
-      ctx.setTransform(ratio, 0, 0, ratio, 0, 0)
-      if (reseed) particles = makeParticles(Math.round(Math.min(3600, Math.max(1100, width * 2.5))))
+      gl.viewport(0, 0, canvas.width, canvas.height)
+      gl.uniform2f(uniforms.size, width, height)
+      gl.uniform1f(uniforms.ratio, ratio)
       start()
     }
     const onPointer = (event) => {
@@ -188,8 +249,6 @@ export default function ParticleField() {
     }
 
     if (!reduced) {
-      pickShape()
-      window.addEventListener('scroll', pickShape, { passive: true })
       window.addEventListener('pointermove', onPointer, { passive: true })
       document.addEventListener('visibilitychange', start)
     }
@@ -197,10 +256,11 @@ export default function ParticleField() {
     window.addEventListener('resize', resize)
     return () => {
       cancelAnimationFrame(frame)
-      window.removeEventListener('scroll', pickShape)
       window.removeEventListener('pointermove', onPointer)
       document.removeEventListener('visibilitychange', start)
       window.removeEventListener('resize', resize)
+      gl.deleteBuffer(buffer)
+      gl.deleteProgram(program)
     }
   }, [theme, pathname])
 

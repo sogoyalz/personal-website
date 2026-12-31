@@ -1,12 +1,31 @@
 import { useRef } from 'react'
+import { Link } from 'react-router-dom'
 import { motion, useAnimationFrame, useInView, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform, useVelocity } from 'framer-motion'
 import { techMarquee } from '../data/content'
 
-const SPEED = 50 / 45 // percent of the track per second
+const SPEED = 50 / 60 // percent of the track per second
 
 // Two copies of the list; the track wraps at -50% for a seamless loop.
-// Scrolling pushes it along: faster scrolling, faster and more slanted text,
-// and scrolling back up turns it around.
+function Row({ x, skewX, outlined }) {
+  return (
+    <motion.div aria-hidden={outlined} style={x && { x, skewX }} className="flex w-max will-change-transform">
+      {[0, 1].map((copy) => (
+        <ul key={copy} aria-hidden={copy === 1} className="flex shrink-0 items-center">
+          {techMarquee.map((tool) => (
+            <li key={tool} className="display flex items-center whitespace-nowrap text-[clamp(3rem,9.5vw,9.5rem)] !leading-[1.05]">
+              <span className={outlined ? 'outlined' : ''}>{tool}</span>
+              <span aria-hidden="true" className="mx-[3vw] h-[0.17em] w-[0.17em] rounded-full bg-accent" />
+            </li>
+          ))}
+        </ul>
+      ))}
+    </motion.div>
+  )
+}
+
+// Two rows running against each other. Scrolling pushes them along: faster
+// scrolling, faster and more slanted text, and scrolling back up turns them
+// around.
 export default function TechMarquee() {
   const ref = useRef(null)
   const still = useReducedMotion()
@@ -16,6 +35,7 @@ export default function TechMarquee() {
   const skewX = useTransform(push, [-3000, 3000], [7, -7])
   const offset = useMotionValue(0)
   const x = useTransform(offset, (value) => `${value}%`)
+  const against = useTransform(offset, (value) => `${-50 - value}%`)
   const direction = useRef(1)
 
   useAnimationFrame((_, delta) => {
@@ -28,19 +48,10 @@ export default function TechMarquee() {
   })
 
   return (
-    <section ref={ref} aria-label="Toolbox" className="overflow-hidden border-y border-line py-7">
-      <motion.div style={still ? undefined : { x, skewX }} className="flex w-max will-change-transform">
-        {[0, 1].map((copy) => (
-          <ul key={copy} aria-hidden={copy === 1} className="flex shrink-0 items-center">
-            {techMarquee.map((tool, i) => (
-              <li key={tool} className="display flex items-center whitespace-nowrap text-[clamp(1.8rem,4vw,3.4rem)] !leading-none">
-                {i % 2 ? <em>{tool}</em> : tool}
-                <span aria-hidden="true" className="mx-8 h-2 w-2 rounded-full bg-accent" />
-              </li>
-            ))}
-          </ul>
-        ))}
-      </motion.div>
+    <section ref={ref} aria-label="Toolbox" className="overflow-hidden py-24 max-sm:py-16">
+      <Row x={still ? undefined : x} skewX={skewX} />
+      <Row x={still ? undefined : against} skewX={skewX} outlined />
+      <div className="wrap mt-12"><Link to="/skills" className="btn-outline">What I use them for →</Link></div>
     </section>
   )
 }

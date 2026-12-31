@@ -4,10 +4,22 @@ import { BrowserRouter } from 'react-router-dom'
 import './index.css'
 import App from './App'
 
-createRoot(document.getElementById('root')).render(
-  <StrictMode>
-    <BrowserRouter basename={import.meta.env.BASE_URL}>
-      <App />
-    </BrowserRouter>
-  </StrictMode>,
-)
+function render() {
+  createRoot(document.getElementById('root')).render(
+    <StrictMode>
+      <BrowserRouter basename={import.meta.env.BASE_URL}>
+        <App />
+      </BrowserRouter>
+    </StrictMode>,
+  )
+}
+
+// Safari can run this before the stylesheet has arrived, and the canvases read
+// their colours from it. Wait for those, but never hold the page back for long.
+const giveUp = performance.now() + 4000
+function whenStyled() {
+  const styled = getComputedStyle(document.documentElement).getPropertyValue('--color-fg').trim()
+  if (styled || performance.now() > giveUp) render()
+  else setTimeout(whenStyled, 16)
+}
+whenStyled()

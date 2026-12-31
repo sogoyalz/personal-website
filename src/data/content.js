@@ -27,6 +27,61 @@ export const heroFacts = [
 export const statement =
   'I’m a computer science student building *reliable* software: trading *systems*, developer *tools*, and full-stack web *applications*.'
 
+// The row of facts under the homepage statement.
+export const statementFacts = [
+  { label: 'Studying', value: 'CS, Texas Tech' },
+  { label: 'Minors', value: 'AI and Mathematics' },
+  { label: 'Open source', value: 'Hacktoberfest 2025' },
+  { label: 'Off the clock', value: 'Movies and poetry' },
+]
+
+// Counted up under the homepage experience list.
+export const experienceStats = [
+  { value: '55', label: 'Students supported, roughly' },
+  { value: '6', label: 'Merged open-source PRs' },
+  { value: '2', label: 'Mentor programs' },
+  { value: '1', label: 'Startup co-founded' },
+]
+
+// The degree, week by week. Each chapter runs until the next one starts.
+export const degree = {
+  start: '2024-08-26',
+  end: '2028-05-15',
+  chapters: [
+    { from: '2024-08-26', text: 'Started computer science at Texas Tech' },
+    { from: '2025-05-05', text: 'Tech support in the computing labs' },
+    { from: '2025-09-01', text: 'Co-founding Probe, supervising lab staff' },
+    { from: '2026-03-02', text: 'Leading the computing lab team' },
+    { from: '2026-08-31', text: 'Grading Data Structures' },
+    { from: '2026-12-28', text: 'Looking for a Summer 2027 internship' },
+    { from: '2027-08-23', text: 'Senior year' },
+  ],
+}
+
+// Interactive cards. Each id has a scene in hobbyScenes.js.
+export const hobbies = [
+  { id: 'movies', title: 'Movies', hint: 'Press to restart the reel' },
+  { id: 'poetry', title: 'Poetry', hint: 'Draw across the page' },
+  { id: 'editing', title: 'Editing', hint: 'Slide sideways to scrub' },
+]
+
+// Stops along the homepage road. Each id has a picture in RoadPictures.jsx.
+export const road = [
+  { id: 'probe', when: 'Sep 2025', big: 'Zero to one', line: 'co-founding a browser for developers.', body: 'Shipped the site and docs for Probe and opened early access. I left in February 2026, and it is now called Trace.' },
+  { id: 'merges', when: 'Oct 2025', big: '6', line: 'pull requests merged.', body: 'One Hacktoberfest, five open-source projects, and a Supercontributor badge.' },
+  { id: 'stamps', when: '2025 to 2026', big: 'Stamps', line: 'no passport needed.', body: 'Hackathons, honors and open source, stamped along the way.' },
+  { id: 'tree', when: 'Fall 2026', big: '55', line: 'students, give or take.', body: 'Grading and office hours for CS 2413, Data Structures. One node each.' },
+  { id: 'open', when: 'Summer 2027', big: 'Your team?', line: 'this stop is still open.', body: 'I’m looking for a software engineering internship.' },
+]
+
+export const stamps = [
+  { top: 'Hackathon', name: 'HackRice', bottom: 'NeuroSole' },
+  { top: 'Track 2A', name: 'Hack Hydra', bottom: '2026' },
+  { top: 'Supercontributor', name: 'Hacktoberfest', bottom: '2025' },
+  { top: 'Texas Tech', name: 'Dean’s List', bottom: '3.70 GPA' },
+  { top: 'Texas Tech', name: 'Honors', bottom: 'College' },
+]
+
 // Homepage recognition list.
 export const recognition = [
   { title: 'Supercontributor', note: 'Six merged pull requests during Hacktoberfest', org: 'Hacktoberfest 2025' },

@@ -1,7 +1,8 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { navLinks, projects, timeline } from '../src/data/content.js'
+import { degree, hobbies, navLinks, projects, timeline } from '../src/data/content.js'
 import { scenes } from '../src/data/scenes.js'
+import { hobbyScenes } from '../src/data/hobbyScenes.js'
 
 const activeRoutes = new Set(['about', 'skills', 'projects', 'journey', 'contact'])
 
@@ -44,4 +45,12 @@ test('every selected project has a homepage line and a scene', () => {
     assert.ok(project.result?.trim(), `${project.id} needs a result`)
     assert.equal(typeof scenes[project.id], 'function', `${project.id} needs a scene`)
   }
+})
+
+test('every hobby has a scene and the degree chapters are in order', () => {
+  for (const hobby of hobbies) assert.equal(typeof hobbyScenes[hobby.id], 'function', `${hobby.id} needs a scene`)
+
+  const starts = degree.chapters.map(({ from }) => Date.parse(from))
+  assert.equal(starts[0], Date.parse(degree.start))
+  assert.deepEqual(starts, starts.toSorted((a, b) => a - b))
 })
