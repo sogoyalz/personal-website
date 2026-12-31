@@ -2,6 +2,7 @@ import { useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { motion, useMotionValueEvent, useReducedMotion, useScroll } from 'framer-motion'
 import { projects } from '../data/content'
+import { glideTo } from '../lib/smoothScroll'
 import ProjectCard from './ProjectCard'
 import ProjectScene from './ProjectScene'
 import SectionHeader from './ui/SectionHeader'
@@ -31,7 +32,7 @@ function PinnedWork() {
 
   const jump = (index) => {
     const { top, height } = ref.current.getBoundingClientRect()
-    window.scrollTo({ top: top + window.scrollY + ((index + 0.5) / projects.length) * (height - window.innerHeight), behavior: 'smooth' })
+    glideTo(top + window.scrollY + ((index + 0.5) / projects.length) * (height - window.innerHeight))
   }
 
   const project = projects[active]
@@ -48,7 +49,7 @@ function PinnedWork() {
           <div className="relative min-h-0 overflow-hidden rounded-[18px] border border-line bg-card/70 lg:order-2">
             <ProjectScene key={project.id} id={project.id} />
           </div>
-          <motion.article key={project.id} initial={{ opacity: 0, y: 28 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }} className="self-center max-lg:min-h-[225px]">
+          <motion.article key={project.id} initial={{ opacity: 0, y: 28 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }} className="self-center max-lg:min-h-[225px]">
             <p className="label-micro !text-accent">{project.tag}</p>
             <h3 className="display mt-3 text-[clamp(1.6rem,5vw,4.6rem)] lg:mt-5">{project.title}</h3>
             <p className="mt-3 max-w-[46ch] text-[clamp(0.95rem,1.25vw,1.15rem)] leading-relaxed text-body lg:mt-7">{project.short}</p>

@@ -2,13 +2,16 @@ import { useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
 import { hero, heroFacts } from '../data/content'
+import { useLetterPull } from '../hooks/useLetterPull'
 
 const lines = hero.titleAccent.split(' ')
 
 // Scrolling flies the visitor through the name and into the page.
 export default function Hero() {
   const ref = useRef(null)
+  const nameRef = useRef(null)
   const still = useReducedMotion()
+  useLetterPull(nameRef, !still)
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end end'] })
   const scale = useTransform(scrollYProgress, [0, 1], [1, 7])
   const nameOpacity = useTransform(scrollYProgress, [0.45, 0.95], [1, 0])
@@ -28,11 +31,11 @@ export default function Hero() {
           </span>
         </motion.div>
 
-        <motion.h1 style={still ? undefined : { scale, opacity: nameOpacity }} aria-label={hero.titleAccent} className="display pointer-events-none px-4 py-8 text-center text-[clamp(3rem,19vw,19rem)] !leading-[0.84] !tracking-[-0.055em]">
+        <motion.h1 ref={nameRef} style={still ? undefined : { scale, opacity: nameOpacity }} aria-label={hero.titleAccent} className="display pointer-events-none px-4 py-8 text-center text-[clamp(3rem,19vw,19rem)] !leading-[0.84] !tracking-[-0.055em]">
           {lines.map((line, row) => (
             <span key={line} aria-hidden="true" className="hero-line">
               {[...line].map((letter, i) => (
-                <span key={i} className="hero-letter" style={{ animationDelay: `${0.12 * row + 0.05 * i}s` }}>{letter}</span>
+                <span key={i} className="hero-letter" style={{ animationDelay: `${0.12 * row + 0.06 * Math.abs(i - (line.length - 1) / 2)}s` }}>{letter}</span>
               ))}
             </span>
           ))}

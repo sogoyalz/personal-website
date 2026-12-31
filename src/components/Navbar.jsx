@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { NavLink, Link } from 'react-router-dom'
 import { motion, useScroll } from 'framer-motion'
 import { navLinks } from '../data/content'
+import { lockScroll, unlockScroll } from '../lib/smoothScroll'
 import ThemeToggle from './ThemeToggle'
 
 export default function Navbar() {
@@ -19,10 +20,10 @@ export default function Navbar() {
         menuButtonRef.current?.focus()
       }
     }
-    document.body.style.overflow = 'hidden'
+    lockScroll()
     window.addEventListener('keydown', closeOnEscape)
     return () => {
-      document.body.style.overflow = ''
+      unlockScroll()
       window.removeEventListener('keydown', closeOnEscape)
     }
   }, [open])
@@ -81,7 +82,7 @@ export default function Navbar() {
       <motion.div aria-hidden="true" style={{ scaleX: scrollYProgress }} className="fixed inset-x-0 top-0 z-[60] h-0.5 origin-left bg-accent" />
 
       {open && (
-        <div id="mobile-navigation" className="fixed inset-0 z-40 flex items-center overflow-y-auto bg-surface pt-[72px] lg:hidden">
+        <div id="mobile-navigation" data-lenis-prevent className="fixed inset-0 z-40 flex items-center overflow-y-auto bg-surface pt-[72px] lg:hidden">
           <ul className="wrap py-6">
             {navLinks.map((link) => (
               <li key={link.to} className="border-b border-line">

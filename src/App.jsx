@@ -6,6 +6,7 @@ import Preloader from './components/Preloader'
 import CursorRing from './components/CursorRing'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
+import SmoothScroll from './components/SmoothScroll'
 import ScrollToTop from './components/ScrollToTop'
 import PageMeta from './components/PageMeta'
 import Home from './pages/Home'
@@ -24,6 +25,7 @@ function PageFallback() {
 export default function App() {
   return (
     <ThemeProvider>
+      <SmoothScroll />
       <ScrollToTop />
       <PageMeta />
       <Preloader />

@@ -1,12 +1,8 @@
 import { Link } from 'react-router-dom'
 import { navLinks } from '../data/content'
+import { glideTo } from '../lib/smoothScroll'
 
 export default function Footer() {
-  const toTop = () => {
-    const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    window.scrollTo({ top: 0, behavior: smooth ? 'smooth' : 'auto' })
-  }
-
   return (
     <footer className="relative z-[1] border-t border-line">
       <div className="wrap flex flex-wrap items-center justify-between gap-x-10 gap-y-4 py-7">
@@ -16,7 +12,7 @@ export default function Footer() {
             <li key={link.to}><Link to={`/${link.to}`} className="label-micro inline-block py-2 hover:!text-fg">{link.label}</Link></li>
           ))}
         </ul>
-        <button type="button" onClick={toTop} className="label-micro cursor-pointer py-2 hover:!text-fg">Back to top ↑</button>
+        <button type="button" onClick={() => glideTo(0)} className="label-micro cursor-pointer py-2 hover:!text-fg">Back to top ↑</button>
       </div>
     </footer>
   )

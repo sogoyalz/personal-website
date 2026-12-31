@@ -18,13 +18,8 @@
   --font-mono: 'Geist Mono', ui-monospace, 'SF Mono', monospace;
   --font-serif: 'Instrument Serif', 'Georgia', ui-serif, serif;
 
-  --animate-marquee: marquee 45s linear infinite;
   --animate-pulse-dot: pulse-dot 2s ease-in-out infinite;
 
-  @keyframes marquee {
-    from { transform: translateX(0); }
-    to { transform: translateX(-50%); }
-  }
   @keyframes pulse-dot {
     0%, 100% { opacity: 1; }
     50% { opacity: 0.35; }
@@ -61,7 +56,6 @@
 
 html {
   color-scheme: light;
-  scroll-behavior: smooth;
   background: var(--color-surface);
 }
 
@@ -170,24 +164,31 @@ body {
   white-space: nowrap;
 }
 
-/* Hero letters rise out of a clipped line. */
+/* Title words rise out of a clipped box; the padding leaves room for descenders. */
+.rise-word {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding: 0.14em 0.08em;
+  margin: -0.14em -0.08em;
+}
+
+/* Hero letters rise out of a clipped line, thin and narrow, then fill out.
+   The fill is backwards only, so useLetterPull can set the weight afterwards. */
 .hero-line { display: block; overflow: hidden; padding-block: 0.06em; margin-block: -0.06em; }
 .hero-letter {
   display: inline-block;
-  animation: letter-rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: letter-rise 1.7s cubic-bezier(0.16, 1, 0.3, 1) backwards;
 }
 html[data-intro] .hero-letter { animation-play-state: paused; }
 @keyframes letter-rise {
-  from { transform: translateY(105%) rotate(6deg); }
-  to { transform: none; }
+  from { transform: translateY(110%); font-weight: 400; font-stretch: 100%; }
 }
 
 .work-track { scrollbar-width: none; }
 .work-track::-webkit-scrollbar { display: none; }
 
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  .animate-marquee,
   .animate-pulse-dot,
   .hero-letter { animation: none; }
 }
