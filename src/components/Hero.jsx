@@ -14,8 +14,9 @@ export default function Hero() {
   useLetterPull(nameRef, !still)
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end end'] })
   const scale = useTransform(scrollYProgress, [0, 1], [1, 7])
-  const nameOpacity = useTransform(scrollYProgress, [0.45, 0.95], [1, 0])
-  const edgeOpacity = useTransform(scrollYProgress, [0, 0.25], [1, 0])
+  // The fades span the whole scroll; see Word in Statement.jsx.
+  const nameOpacity = useTransform(scrollYProgress, [0, 0.45, 0.95, 1], [1, 1, 0, 0])
+  const edgeOpacity = useTransform(scrollYProgress, [0, 0.25, 1], [1, 0, 0])
   const edgeVisibility = useTransform(edgeOpacity, (value) => (value === 0 ? 'hidden' : 'visible'))
   const edge = still ? undefined : { opacity: edgeOpacity, visibility: edgeVisibility }
 

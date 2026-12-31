@@ -9,7 +9,9 @@ const words = statement.split(' ').map((raw) => {
 })
 
 function Word({ word, progress, start, end, still }) {
-  const opacity = useTransform(progress, [start, end], [0.16, 1])
+  // Browsers run this fade natively, and without values at 0 and 1 they
+  // drift away from the first and last ones. Span the whole scroll.
+  const opacity = useTransform(progress, [0, start, end, 1], [0.16, 0.16, 1, 1])
   return (
     <motion.span style={{ opacity: still ? 1 : opacity }}>
       {word.before}
