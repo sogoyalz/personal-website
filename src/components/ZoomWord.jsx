@@ -25,6 +25,8 @@ export default function ZoomWord() {
     const word = wordRef.current
     const measure = () => {
       const hole = holeRef.current
+      // The last resize can arrive just after the page was left.
+      if (!hole) return
       const center = hole.offsetLeft + hole.offsetWidth / 2
       origin.set(`${center}px 50%`)
       shift.set(word.offsetWidth / 2 - center)
