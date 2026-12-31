@@ -86,6 +86,8 @@ export const stamps = [
 // Homepage recognition list.
 export const recognition = [
   { title: 'Supercontributor', note: 'Six merged pull requests during Hacktoberfest', org: 'Hacktoberfest 2025' },
+  { title: 'HydraDB Docs winner', note: 'One of ten winners, for a migration guide and code fixes', org: 'Hack into HydraDB Docs, 2026' },
+  { title: 'President’s Honor List', note: 'Spring 2025', org: 'Texas Tech University' },
   { title: 'Dean’s Honor List', note: 'Honors College, with minors in AI and Mathematics', org: 'Texas Tech University' },
   { title: 'Co-founder', note: 'Shipped the site and opened early access', org: 'Probe (now Trace)' },
   { title: 'Hack Hydra', note: 'Built Hydra Blast Radius for Track 2A', org: 'Hackathon, 2026' },
@@ -235,7 +237,8 @@ export const projects = [
     result: 'A Reel counts after 250 ms of focused time, and the clock stops when you walk away.',
     desc: 'A Chrome extension that counts the Instagram Reels you watch and reminds you at a limit you choose. It also guesses topics from captions and hashtags. Everything stays on your device, with no server or telemetry.',
     tech: ['TypeScript', 'React', 'Chrome MV3', 'IndexedDB'],
-    link: null,
+    link: 'https://chromewebstore.google.com/detail/doomscroll/oohcmgfhnjpehplpanogbchkohhpjdmn',
+    linkLabel: 'Chrome Web Store',
     github: 'https://github.com/sogoyalz/Doomscroll',
   },
   {
@@ -315,7 +318,7 @@ export const timeline = [
     date: 'Aug 2024 — May 2028',
     title: 'B.S., Computer Science',
     org: 'Texas Tech University — Whitacre College of Engineering',
-    desc: "Bachelor of Science in Computer Science with minors in Artificial Intelligence and Mathematics. Junior in good standing on the Dean's Honor List (3.70 GPA), Honors College, and a first-generation student active in ACM, the Google Developer Student Club, and TrUE Scholars.",
+    desc: "Bachelor of Science in Computer Science with minors in Artificial Intelligence and Mathematics. Junior in good standing on the Dean's Honor List (3.70 GPA), President's Honor List in Spring 2025, Honors College, and a first-generation student active in ACM, the Google Developer Student Club, and TrUE Scholars.",
     tags: ['Computer Science', 'AI & Math Minors', "Dean's List"],
   },
 ]

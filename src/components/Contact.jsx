@@ -1,5 +1,6 @@
 import { availability, socials, email, location } from '../data/content'
 import Reveal from './ui/Reveal'
+import ResumeLink from './ui/ResumeLink'
 import RiseText from './ui/RiseText'
 
 export default function Contact({ as: Tag = 'h2', label = 'Contact' }) {
@@ -17,6 +18,7 @@ export default function Contact({ as: Tag = 'h2', label = 'Contact' }) {
               {email} <span aria-hidden="true">↗</span>
             </a>
             <p className="label-micro mt-7">{location}</p>
+            <div className="mt-7"><ResumeLink /></div>
           </div>
           <ul className="flex flex-wrap gap-x-7">
             {socials.map((social) => (

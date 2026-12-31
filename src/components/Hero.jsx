@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
 import { hero, heroFacts } from '../data/content'
 import { useLetterPull } from '../hooks/useLetterPull'
+import ResumeLink from './ui/ResumeLink'
 
 const lines = hero.titleAccent.split(' ')
 
@@ -57,6 +58,7 @@ export default function Hero() {
           </dl>
           <div className="flex flex-wrap gap-2">
             <Link to="/projects" className="btn-outline">View work</Link>
+            <ResumeLink />
             <Link to="/contact" className="btn-outline">Get in touch</Link>
           </div>
         </motion.div>
