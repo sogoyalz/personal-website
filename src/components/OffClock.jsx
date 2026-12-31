@@ -8,7 +8,7 @@ export default function OffClock() {
   return (
     <section className="py-28 max-sm:py-20" aria-labelledby="off-clock-heading">
       <div className="wrap">
-        <SectionHeader label="(06) Off the clock" titleId="off-clock-heading" title={<>Frames &amp;<br /><em>verses</em></>} sub="Movies, poetry and cutting video. All three cards are playable." />
+        <SectionHeader label="(06) Outside work" titleId="off-clock-heading" title={<>Film &amp;<br /><em>poetry</em></>} sub="Film, poetry and video editing. Each card is interactive." />
         <ul className="mt-16 grid grid-cols-3 gap-5 max-lg:grid-cols-1">
           {hobbies.map((hobby, i) => (
             <Reveal key={hobby.id} as="li" delay={0.08 * i} className="overflow-hidden rounded-[18px] border border-line bg-card/80 transition-colors hover:border-line-strong">

@@ -14,8 +14,8 @@
   --color-line-strong: rgba(19, 19, 17, 0.34);
   --color-accent: #7d5a00;
 
-  --font-sans: 'Archivo', ui-sans-serif, system-ui, sans-serif;
-  --font-mono: 'Geist Mono', ui-monospace, 'SF Mono', monospace;
+  --font-sans: 'Archivo Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'Geist Mono Variable', ui-monospace, 'SF Mono', monospace;
   --font-serif: 'Instrument Serif', 'Georgia', ui-serif, serif;
 
   --animate-pulse-dot: pulse-dot 2s ease-in-out infinite;

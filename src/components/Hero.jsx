@@ -22,7 +22,12 @@ export default function Hero() {
 
   return (
     <section ref={ref} data-field="sphere" data-fly={still ? undefined : ''} className={still ? 'relative' : 'relative h-[240svh]'}>
-      <div className="sticky top-0 flex h-svh min-h-[560px] flex-col justify-between overflow-hidden pb-10 pt-28">
+      <div className="sticky top-0 isolate flex h-svh min-h-[560px] flex-col justify-between overflow-hidden pb-10 pt-28">
+        {/* Fades the particles out behind the menu and the facts. */}
+        <motion.div aria-hidden="true" style={edge} className="pointer-events-none absolute inset-0 -z-[1]">
+          <div className="absolute inset-x-0 top-0 h-32 bg-linear-to-b from-surface from-35% to-transparent" />
+          <div className="absolute inset-x-0 bottom-0 h-44 bg-linear-to-t from-surface from-55% to-transparent max-lg:h-72" />
+        </motion.div>
         <motion.div style={edge} className="wrap flex flex-wrap justify-between gap-x-8 gap-y-2">
           <span className="label-micro">{hero.titleRest}</span>
           <span className="label-micro inline-flex items-center gap-2.5">

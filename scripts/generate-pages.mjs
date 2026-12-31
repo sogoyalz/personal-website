@@ -28,7 +28,7 @@ for (const [route, [title, description]] of Object.entries(pages)) {
   }
   if (origin) {
     const url = escape(`${origin}${route}`)
-    html = replaceOnce(html, /<\/head>/, `  <link rel="canonical" href="${url}" />\n    <meta property="og:url" content="${url}" />\n  </head>`)
+    html = replaceOnce(html, /<\/head>/, `  <link rel="canonical" href="${url}" />\n    <meta property="og:url" content="${url}" />\n    <meta property="og:image" content="${escape(origin)}/og.png" />\n    <meta property="og:image:width" content="1200" />\n    <meta property="og:image:height" content="630" />\n    <meta property="og:image:alt" content="Sourav Goyal, software engineer and computer science student" />\n  </head>`)
   }
   await writeFile(new URL(route === '/' ? 'index.html' : `${route.slice(1)}.html`, dist), html)
 }

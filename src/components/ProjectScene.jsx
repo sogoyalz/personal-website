@@ -26,7 +26,7 @@ export default function ProjectScene({ draw }) {
     const render = (t) => {
       ctx.clearRect(0, 0, w, h)
       ctx.lineWidth = 1
-      ctx.font = '10px "Geist Mono", monospace'
+      ctx.font = '10px "Geist Mono Variable", monospace'
       if (w && h) draw(ctx, { w, h, t, fg, accent, point, hover, state })
     }
     const loop = (now) => {

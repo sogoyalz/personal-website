@@ -51,7 +51,7 @@ export default function TechMarquee() {
     <section ref={ref} aria-label="Toolbox" className="overflow-hidden py-24 max-sm:py-16">
       <Row x={still ? undefined : x} skewX={skewX} />
       <Row x={still ? undefined : against} skewX={skewX} outlined />
-      <div className="wrap mt-12"><Link to="/skills" className="btn-outline">What I use them for →</Link></div>
+      <div className="wrap mt-12"><Link to="/skills" className="btn-outline">View skills →</Link></div>
     </section>
   )
 }

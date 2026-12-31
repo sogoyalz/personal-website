@@ -20,7 +20,7 @@ const weeks = Array.from({ length: total }, (_, index) => {
 const stats = [
   { value: '3.70', label: 'GPA, Dean’s Honor List', accent: true },
   { value: '2', label: 'Minors: AI and math' },
-  { value: String(Math.round((now / total) * 100)), unit: '%', label: 'Of the way there' },
+  { value: String(Math.round((now / total) * 100)), unit: '%', label: 'Of the program elapsed' },
 ]
 
 export default function Education() {

@@ -34,4 +34,11 @@ Pushes to `main` deploy automatically to GitHub Pages. Set the production origin
 SITE_URL=https://example.com npm run build
 ```
 
-You can also set `VITE_SITE_URL` in a local `.env` file using `.env.example` as a template. The build writes one HTML file per route (for example `about.html`) with its own title and description, so direct visits work on hosts that serve `/about` from `about.html`, as GitHub Pages does. New routes need an entry in `src/data/pages.js`. Add the final résumé as `public/resume.pdf` before deployment; the navigation already links to that path.
+You can also set `VITE_SITE_URL` in a local `.env` file using `.env.example` as a template. The build writes one HTML file per route (for example `about.html`) with its own title and description, so direct visits work on hosts that serve `/about` from `about.html`, as GitHub Pages does. New routes need an entry in `src/data/pages.js`.
+
+## Security
+
+- `vite.config.js` adds a content security policy to every built page. Scripts, styles, fonts, images and requests may only come from the site itself, and the inline theme script is allowed by its hash.
+- Fonts are bundled, so pages make no third-party requests.
+- GitHub Actions are pinned to commit hashes, and CI fails on high-severity advisories in npm packages. Dependabot proposes updates weekly.
+- GitHub Pages cannot send custom headers, so header-only protections such as `frame-ancestors` are not available there.

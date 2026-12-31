@@ -175,7 +175,7 @@ function doomscroll(ctx, { w, h, t, fg, accent }) {
   ctx.fillStyle = fg
   ctx.textAlign = 'center'
   const small = ctx.font
-  ctx.font = `800 ${Math.round(r * 0.75)}px Archivo, sans-serif`
+  ctx.font = `800 ${Math.round(r * 0.75)}px "Archivo Variable", sans-serif`
   ctx.fillText(count, cx, cy + r * 0.27)
   ctx.font = small
   label(ctx, stopped ? 'Limit reached' : 'Reels today', cx, cy + r + 28, { align: 'center', alpha: stopped ? 1 : 0.6 })

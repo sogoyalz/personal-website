@@ -5,11 +5,12 @@ export const socials = [
   { id: 'github', label: 'GitHub', href: 'https://github.com/sogoyalz' },
   { id: 'linkedin', label: 'LinkedIn', href: 'https://www.linkedin.com/in/sogoyalz/' },
   { id: 'instagram', label: 'Instagram', href: 'https://www.instagram.com/sogoyal_/' },
-  { id: 'twitter', label: 'Twitter', href: 'https://x.com/souravbhagat_4' },
+  { id: 'twitter', label: 'X', href: 'https://x.com/souravbhagat_4' },
 ]
 
 export const email = 'sourav00goyal@gmail.com'
 export const location = 'Lubbock, TX'
+export const availability = 'Open to Summer 2027 software engineering internships.'
 
 export const hero = {
   titleAccent: 'Sourav Goyal',
@@ -32,12 +33,12 @@ export const statementFacts = [
   { label: 'Studying', value: 'CS, Texas Tech' },
   { label: 'Minors', value: 'AI and Mathematics' },
   { label: 'Open source', value: 'Hacktoberfest 2025' },
-  { label: 'Off the clock', value: 'Movies and poetry' },
+  { label: 'Outside work', value: 'Film and poetry' },
 ]
 
 // Counted up under the homepage experience list.
 export const experienceStats = [
-  { value: '55', label: 'Students supported, roughly' },
+  { value: '55', label: 'Students supported (approx.)' },
   { value: '6', label: 'Merged open-source PRs' },
   { value: '2', label: 'Mentor programs' },
   { value: '1', label: 'Startup co-founded' },
@@ -53,25 +54,25 @@ export const degree = {
     { from: '2025-09-01', text: 'Co-founding Probe, supervising lab staff' },
     { from: '2026-03-02', text: 'Leading the computing lab team' },
     { from: '2026-08-31', text: 'Grading Data Structures' },
-    { from: '2026-12-28', text: 'Looking for a Summer 2027 internship' },
+    { from: '2026-12-28', text: 'Seeking a Summer 2027 internship' },
     { from: '2027-08-23', text: 'Senior year' },
   ],
 }
 
 // Interactive cards. Each id has a scene in hobbyScenes.js.
 export const hobbies = [
-  { id: 'movies', title: 'Movies', hint: 'Press to restart the reel' },
+  { id: 'movies', title: 'Film', hint: 'Click to restart the reel' },
   { id: 'poetry', title: 'Poetry', hint: 'Draw across the page' },
-  { id: 'editing', title: 'Editing', hint: 'Slide sideways to scrub' },
+  { id: 'editing', title: 'Editing', hint: 'Move sideways to scrub' },
 ]
 
 // Stops along the homepage road. Each id has a picture in RoadPictures.jsx.
 export const road = [
   { id: 'probe', when: 'Sep 2025', big: 'Zero to one', line: 'co-founding a browser for developers.', body: 'Shipped the site and docs for Probe and opened early access. I left in February 2026, and it is now called Trace.' },
   { id: 'merges', when: 'Oct 2025', big: '6', line: 'pull requests merged.', body: 'One Hacktoberfest, five open-source projects, and a Supercontributor badge.' },
-  { id: 'stamps', when: '2025 to 2026', big: 'Stamps', line: 'no passport needed.', body: 'Hackathons, honors and open source, stamped along the way.' },
-  { id: 'tree', when: 'Fall 2026', big: '55', line: 'students, give or take.', body: 'Grading and office hours for CS 2413, Data Structures. One node each.' },
-  { id: 'open', when: 'Summer 2027', big: 'Your team?', line: 'this stop is still open.', body: 'I’m looking for a software engineering internship.' },
+  { id: 'stamps', when: '2025 to 2026', big: 'Honors', line: 'and hackathons.', body: 'HackRice, Hack Hydra, Hacktoberfest, the Dean’s List and the Honors College.' },
+  { id: 'tree', when: 'Fall 2026', big: '55', line: 'students, approximately.', body: 'Grading and office hours for CS 2413, Data Structures. Each node in the tree stands for one student.' },
+  { id: 'open', when: 'Summer 2027', big: 'What’s next', line: 'a software engineering internship.', body: 'I’m open to Summer 2027 roles and happy to talk.' },
 ]
 
 export const stamps = [
@@ -100,8 +101,8 @@ export const about = {
   heading: 'About Me',
   bio: [
     "I'm Sourav Goyal, a junior Computer Science student at Texas Tech University's Whitacre College of Engineering, with minors in Artificial Intelligence and Mathematics. I'm a first-generation and Honors College student, and I was the undergraduate grader for CS 2413 — Data Structures in Fall 2026.",
-    "My recent projects include TickTangle, which replays an order book to explain late quotes; ThinkTrace, a place to practise technical interviews out loud; and Faultline, which tests trading bots against exchange failures. I work across TypeScript, React, Python, FastAPI, and C++, with an interest in the details that make a tool trustworthy.",
-    "I also contribute to open source, from Juno’s frontend to Python utilities and community websites. Away from the editor, I like movies and writing poetry.",
+    "My recent projects include TickTangle, which replays an order book to explain late quotes; ThinkTrace, a place to practice technical interviews out loud; and Faultline, which tests trading bots against exchange failures. I work across TypeScript, React, Python, FastAPI, and C++, with an interest in the details that make a tool trustworthy.",
+    "I also contribute to open source, from Juno’s frontend to Python utilities and community websites. Outside of work, I enjoy film and writing poetry.",
     "I'm currently seeking a Summer 2027 software engineering internship where I can contribute to a real development team while continuing to grow as an engineer.",
   ],
   facts: [

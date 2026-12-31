@@ -15,7 +15,7 @@ export default function Contributions() {
               <a href={pr.url} target="_blank" rel="noreferrer" className="group flex items-start gap-4 py-5">
                 <FiGitPullRequest className="mt-1 shrink-0 text-accent" />
                 <div className="min-w-0">
-                  <h3 className="break-words text-[0.95rem] font-medium group-hover:text-accent">{pr.title}</h3>
+                  <h3 className="break-words text-[0.95rem] font-medium group-hover:text-accent">{pr.summary}</h3>
                   <p className="mt-1.5 break-words text-[0.85rem] text-muted">{pr.repo}</p>
                 </div>
                 <FiArrowUpRight className="ml-auto shrink-0" />

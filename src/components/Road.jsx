@@ -77,7 +77,7 @@ export default function Road() {
   return (
     <section className="py-28 max-sm:py-20" aria-labelledby="road-heading">
       <div className="wrap">
-        <SectionHeader label="(07) The route" titleId="road-heading" title={<>The road<br /><em>so far</em></>} sub="Five stops since sophomore year. The last one is up to you." />
+        <SectionHeader label="(07) The route" titleId="road-heading" title={<>The road<br /><em>so far</em></>} sub="Key moments since sophomore year, and what comes next." />
         <div ref={ref} className="relative mt-20">
           <Line target={ref} />
           <ol>

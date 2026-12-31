@@ -44,7 +44,7 @@ function movies(ctx, { w, h, t, fg, accent, point, state }) {
   }
   ctx.globalAlpha = 1
   ctx.fillStyle = fg
-  ctx.font = `800 ${r}px Archivo, sans-serif`
+  ctx.font = `800 ${r}px "Archivo Variable", sans-serif`
   ctx.textAlign = 'center'
   ctx.textBaseline = 'middle'
   ctx.fillText(String(5 - Math.floor(time)), cx, cy + r * 0.05)

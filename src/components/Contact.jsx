@@ -1,4 +1,4 @@
-import { socials, email, location } from '../data/content'
+import { availability, socials, email, location } from '../data/content'
 import Reveal from './ui/Reveal'
 import RiseText from './ui/RiseText'
 
@@ -10,7 +10,8 @@ export default function Contact({ as: Tag = 'h2', label = 'Contact' }) {
         <Tag className="display mt-8 text-[clamp(2.3rem,12vw,10rem)]">
           <RiseText>Let’s work<br /><em className="text-accent">together.</em></RiseText>
         </Tag>
-        <Reveal delay={0.15} className="mt-16 flex flex-wrap items-end justify-between gap-x-12 gap-y-10">
+        <p className="mt-9 max-w-[46ch] text-[1.05rem] leading-relaxed text-body">{availability}</p>
+        <Reveal delay={0.15} className="mt-14 flex flex-wrap items-end justify-between gap-x-12 gap-y-10">
           <div>
             <a href={`mailto:${email}`} className="border-b border-line-strong pb-2 text-[clamp(1.1rem,2.6vw,2.1rem)] tracking-[-0.03em] transition-colors hover:border-accent hover:text-accent">
               {email} <span aria-hidden="true">↗</span>

@@ -1,6 +1,6 @@
 // Title and description for every route. Used in the browser by PageMeta and at
 // build time by scripts/generate-pages.mjs and scripts/generate-sitemap.mjs.
-export const defaultDescription = 'Sourav Goyal is a computer science student and software engineer building thoughtful web, data, and developer tools.'
+export const defaultDescription = 'Sourav Goyal is a computer science student at Texas Tech building trading systems, developer tools, and full-stack web applications.'
 
 export const pages = {
   '/': ['Sourav Goyal — Software Engineer & CS Student', defaultDescription],

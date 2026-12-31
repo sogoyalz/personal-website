@@ -3,36 +3,43 @@
   "profileUrl": "https://github.com/sogoyalz",
   "contributions": [
     {
+      "summary": "Hid tabs while Mission Control loads or is not found",
       "title": "feat(frontend): Do not display tabs if Mission Control not found and while loading #2121",
       "url": "https://github.com/junobuild/juno/pull/2122",
       "repo": "junobuild/juno"
     },
     {
+      "summary": "Added a 404 page",
       "title": "page not found 404",
       "url": "https://github.com/GDGBabcockUniversity/gdg-babcock-hacktoberfest-2025/pull/27",
       "repo": "GDGBabcockUniversity/gdg-babcock-hacktoberfest-2025"
     },
     {
+      "summary": "Updated the app’s interface and UX documentation",
       "title": "updated ui/ux ",
       "url": "https://github.com/aavvvacado/YouTube-Download-Manager/pull/3",
       "repo": "aavvvacado/YouTube-Download-Manager"
     },
     {
+      "summary": "Updated a file-based notes app",
       "title": "Update notes app project",
       "url": "https://github.com/arya2004/beginner-python-mini-projects-hacktoberfest-2025/pull/56",
       "repo": "arya2004/beginner-python-mini-projects-hacktoberfest-2025"
     },
     {
+      "summary": "Added a command-line text analyzer",
       "title": "Add souravgoyal-text-analyzer-cli: beginner-friendly text analyzer CLI",
       "url": "https://github.com/arya2004/beginner-python-mini-projects-hacktoberfest-2025/pull/54",
       "repo": "arya2004/beginner-python-mini-projects-hacktoberfest-2025"
     },
     {
+      "summary": "Built the first phase of the community website",
       "title": "Website by Sourav",
       "url": "https://github.com/avinash201199/Hacktoberfest2025/pull/5",
       "repo": "avinash201199/Hacktoberfest2025"
     },
     {
+      "summary": "Built the NeuroSole landing page at HackRice",
       "title": "landing page",
       "url": "https://github.com/garrgi11/neurosole/pull/2",
       "repo": "garrgi11/neurosole"

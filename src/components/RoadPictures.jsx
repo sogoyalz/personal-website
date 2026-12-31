@@ -73,9 +73,9 @@ function Stamps() {
             transition={{ duration: 0.45, delay: 0.15 * i, ease: EASE_OUT }}
             className={`select-none border-2 border-current p-1 text-center ${draggable ? 'cursor-grab active:cursor-grabbing' : ''} ${i % 2 ? 'rounded-[50%] text-accent' : 'rounded-lg text-fg'}`}
           >
-            <div className={`border border-dashed border-current ${i % 2 ? 'rounded-[50%] px-8 py-5 max-sm:px-5 max-sm:py-3' : 'rounded px-5 py-3 max-sm:px-3 max-sm:py-2'}`}>
+            <div className={`border border-dashed border-current ${i % 2 ? 'rounded-[50%] px-8 py-5 max-sm:px-4 max-sm:py-3' : 'rounded px-5 py-3 max-sm:px-3 max-sm:py-2'}`}>
               <p className="label-micro !text-[0.55rem] !text-current">{stamp.top}</p>
-              <p className="display my-1 whitespace-nowrap text-[clamp(0.95rem,1.7vw,1.6rem)] !text-current">{stamp.name}</p>
+              <p className="display my-1 whitespace-nowrap text-[clamp(0.95rem,1.7vw,1.6rem)] !text-current max-sm:text-[0.8rem]">{stamp.name}</p>
               <p className="label-micro !text-[0.55rem] !text-current">{stamp.bottom}</p>
             </div>
           </motion.div>
