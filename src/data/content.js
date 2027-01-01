@@ -199,9 +199,11 @@ export const projects = [
     tag: 'Full Stack',
     short: 'Interview practice that replays what you said, wrote, and tested on a single timeline.',
     result: 'You see what a good answer covers only after you have given your own.',
-    desc: 'Technical interview practice that trains the part most coding sites skip: explaining your thinking out loud. Solve in the browser, then replay what you said, wrote, and tested on one timeline. Includes a course, mock interviews, and a weekly plan. Version 0.9.0; runs locally for now.',
+    desc: 'Technical interview practice that trains the part most coding sites skip: explaining your thinking out loud. Solve in the browser, then replay what you said, wrote, and tested on one timeline. Includes a course, mock interviews, and a weekly plan. Version 0.9.0. The free host sleeps, so the first load can take a minute.',
     tech: ['React', 'TypeScript', 'FastAPI', 'PostgreSQL'],
-    link: null,
+    link: 'https://thinktrace-x34g.onrender.com/',
+    linkLabel: 'Live demo',
+    linkNote: 'First load can take a minute',
     github: 'https://github.com/sogoyalz/thinktrace',
   },
   {
@@ -237,6 +239,7 @@ export const projects = [
     tech: ['React', 'TypeScript', 'Express', 'MongoDB'],
     link: 'https://bluechip-hn6y.onrender.com/',
     linkLabel: 'Live demo',
+    linkNote: 'First load can take a minute',
     github: 'https://github.com/sogoyalz/BlueChip',
   },
 ]

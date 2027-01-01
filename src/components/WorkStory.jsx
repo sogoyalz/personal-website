@@ -58,9 +58,10 @@ function PinnedWork() {
             <div className="mt-6 flex flex-wrap gap-1.5 max-lg:hidden">
               {project.tech.map((tech) => <span key={tech} className="chip">{tech}</span>)}
             </div>
-            <div className="mt-4 flex flex-wrap gap-2 lg:mt-8">
+            <div className="mt-4 flex flex-wrap items-center gap-2 lg:mt-8">
               {project.link && <a href={project.link} target="_blank" rel="noreferrer" className="btn-outline">{project.linkLabel || 'Live'} <span aria-hidden="true">↗</span></a>}
               {project.github && <a href={project.github} target="_blank" rel="noreferrer" className="btn-outline">GitHub <span aria-hidden="true">↗</span></a>}
+              {project.linkNote && <span className="text-sm text-body lg:ml-2">{project.linkNote}</span>}
             </div>
           </motion.article>
         </div>
