@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { degree, hobbies, navLinks, projects, timeline } from '../src/data/content.js'
+import { degree, hobbies, moreProjects, navLinks, projects, timeline } from '../src/data/content.js'
 import { scenes } from '../src/data/scenes.js'
 import { hobbyScenes } from '../src/data/hobbyScenes.js'
 
@@ -27,6 +27,17 @@ test('projects have stable unique IDs and usable metadata', () => {
     for (const url of [project.link, project.github].filter(Boolean)) {
       assert.equal(new URL(url).protocol, 'https:', `${project.id} contains an insecure URL`)
     }
+  }
+})
+
+test('smaller projects are complete and not repeated from the selected work', () => {
+  const ids = [...projects, ...moreProjects].map(({ id }) => id)
+
+  assert.equal(new Set(ids).size, ids.length)
+  for (const project of moreProjects) {
+    assert.ok(project.title.trim() && project.desc.trim(), `${project.id} needs a title and description`)
+    assert.ok(!project.link || project.linkLabel?.trim(), `${project.id} needs a link label`)
+    for (const url of [project.link, project.github].filter(Boolean)) assert.equal(new URL(url).protocol, 'https:')
   }
 })
 

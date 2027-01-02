@@ -6,7 +6,7 @@ export default function SkillsBento({ as, label = 'Expertise' }) {
   return (
     <section className="py-28 max-sm:py-20">
       <div className="wrap">
-        <SectionHeader as={as} label={label} title={<>Technical <em>skills</em></>} sub="From full-stack web apps to graphs, browser extensions, and open source." />
+        <SectionHeader as={as} label={label} title={<>Technical <em>skills</em></>} sub="From C++ systems and full-stack web apps to browser extensions and open source." />
         <div className="mt-16 grid grid-cols-2 gap-x-12 border-b border-line max-md:grid-cols-1">
           {skillsBento.map((skill, i) => (
             <Reveal key={skill.title} className="border-t border-line py-8" delay={0.06 * (i % 2)}>

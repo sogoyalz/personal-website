@@ -36,6 +36,18 @@ const motifs = {
       {range(17).map((i) => <path key={`v${i}`} d={`M280 84L${-360 + i * 80} 180`} opacity=".4" />)}
     </>
   ),
+  // Price candles, with the latest one picked out.
+  candles: () => range(13).map((i) => {
+    const y = 62 + Math.sin(i * 0.9) * 22 - i * 2
+    const h = 20 + (i % 4) * 9
+    const last = i === 12
+    return (
+      <g key={i} className={last ? 'stroke-accent' : undefined}>
+        <path d={`M${29 + i * 28} ${y - 14}V${y + h + 14}`} />
+        <rect x={22 + i * 28} y={y} width="14" height={h} rx="2" className={last ? 'fill-accent' : 'fill-card'} />
+      </g>
+    )
+  }),
   // Contours, for scans and routes.
   contour: () => (
     <>
@@ -53,7 +65,7 @@ const byProject = {
   thinktrace: 'overlap',
   faultline: 'horizon',
   doomscroll: 'feed',
-  bluechip: 'contour',
+  bluechip: 'candles',
 }
 
 export default function ProjectCover({ id }) {

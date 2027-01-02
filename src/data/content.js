@@ -1,4 +1,4 @@
-// Portfolio copy. GitHub-backed project details checked 2026-12-30.
+// Portfolio copy. GitHub-backed project details checked 2027-01-01.
 // Public repository metadata and contribution sources live in github.json.
 
 export const socials = [
@@ -102,7 +102,7 @@ export const techMarquee = [
 export const about = {
   bio: [
     "I'm Sourav Goyal, a junior Computer Science student at Texas Tech University's Whitacre College of Engineering, with minors in Artificial Intelligence and Mathematics. I'm a first-generation and Honors College student, and I'm an undergraduate grader for CS 2413 — Data Structures.",
-    "My recent projects include TickTangle, which replays an order book to explain late quotes; ThinkTrace, a place to practice technical interviews out loud; and Faultline, which tests trading bots against exchange failures. I work across TypeScript, React, Python, FastAPI, and C++, with an interest in the details that make a tool trustworthy.",
+    "My recent projects include TickTangle, which replays an order book to explain late quotes; BlueChip, a trading platform on a sandbox exchange; ThinkTrace, a place to practice technical interviews out loud; and Faultline, which tests trading bots against exchange failures. I work across TypeScript, React, Python, FastAPI, and C++, with an interest in the details that make a tool trustworthy.",
     "I also contribute to open source, from Juno’s frontend to Python utilities and community websites. Outside of work, I enjoy film and writing poetry.",
     "I'm currently seeking a Summer 2027 software engineering internship where I can contribute to a real development team while continuing to grow as an engineer.",
   ],
@@ -126,14 +126,24 @@ export const about = {
 // Bento grid — maps InsForge's "Everything You Need for Production".
 export const skillsBento = [
   {
+    title: 'Systems & Performance',
+    desc: 'TickTangle decodes Nasdaq ITCH 5.0 messages, rebuilds order books, and replays them across threads in C++20.',
+    chips: ['C++20', 'Multithreading', 'Order Books'],
+  },
+  {
     title: 'Full-Stack Development',
-    desc: 'Movie discovery, private watchlists, and group movie-night planning in ReelTogether, using a typed frontend and a Python API.',
-    chips: ['Next.js', 'TypeScript', 'FastAPI'],
+    desc: 'BlueChip streams live market data to the browser and places orders on a sandbox exchange, with a React frontend and an Express API.',
+    chips: ['React', 'TypeScript', 'Express', 'MongoDB'],
   },
   {
     title: 'APIs & Data',
-    desc: 'Provider metadata ingestion, database migrations, and background jobs with FastAPI, SQLAlchemy, and Alembic.',
-    chips: ['Python', 'SQLAlchemy', 'Alembic'],
+    desc: 'The Python APIs behind ThinkTrace and Movie Night, with typed models, database migrations, and automated tests.',
+    chips: ['FastAPI', 'SQLAlchemy', 'PostgreSQL'],
+  },
+  {
+    title: 'Testing & Reliability',
+    desc: 'Faultline injects repeatable exchange failures into trading bots and points to the exact events behind each failed check.',
+    chips: ['Fault Injection', 'Vitest', 'GitHub Actions'],
   },
   {
     title: 'Graphs & Supply Chains',
@@ -182,16 +192,17 @@ export const projects = [
     github: 'https://github.com/sogoyalz/TickTangle',
   },
   {
-    id: 'hydra-blast-radius',
-    title: 'Hydra Blast Radius',
-    tag: 'Hackathon',
-    short: 'Shows which npm packages an attacker could reach after compromising just one of them.',
-    result: 'In the demo data, body-parser exposes 1 package through dependencies, but 36 once shared publish rights are counted.',
-    desc: 'Maps npm dependencies and shared maintainer publish rights in HydraDB to show which packages a compromise could reach. Built for Hack Hydra 2026, Track 2A. The browser demo explores a recorded graph snapshot.',
-    tech: ['JavaScript', 'HydraDB', 'Graph Traversal', 'npm'],
-    link: 'https://sogoyalz.github.io/hydra-blast-radius/',
-    linkLabel: 'Snapshot demo',
-    github: 'https://github.com/sogoyalz/hydra-blast-radius',
+    id: 'bluechip',
+    title: 'BlueChip',
+    tag: 'Full Stack',
+    short: 'Live crypto market data and real order handling on a sandbox exchange, with test funds only.',
+    result: 'Prices stream live from Gemini to the browser, and switch to polling if the stream drops.',
+    desc: 'A crypto trading platform with live market data, order book depth, and orders placed on Gemini’s sandbox exchange. Test funds only, never real money. The free host sleeps, so the first load can take a minute.',
+    tech: ['React', 'TypeScript', 'Express', 'MongoDB'],
+    link: 'https://bluechip-hn6y.onrender.com/',
+    linkLabel: 'Live demo',
+    linkNote: 'First load can take a minute',
+    github: 'https://github.com/sogoyalz/BlueChip',
   },
   {
     id: 'thinktrace',
@@ -230,17 +241,35 @@ export const projects = [
     github: 'https://github.com/sogoyalz/Doomscroll',
   },
   {
-    id: 'bluechip',
-    title: 'BlueChip',
-    tag: 'Full Stack',
-    short: 'Live crypto market data and real order handling on a sandbox exchange, with test funds only.',
-    result: 'Prices stream live from Gemini to the browser, and switch to polling if the stream drops.',
-    desc: 'A crypto trading platform with live market data, order book depth, and orders placed on Gemini’s sandbox exchange. Test funds only, never real money. The free host sleeps, so the first load can take a minute.',
-    tech: ['React', 'TypeScript', 'Express', 'MongoDB'],
-    link: 'https://bluechip-hn6y.onrender.com/',
-    linkLabel: 'Live demo',
-    linkNote: 'First load can take a minute',
-    github: 'https://github.com/sogoyalz/BlueChip',
+    id: 'hydra-blast-radius',
+    title: 'Hydra Blast Radius',
+    tag: 'Hackathon',
+    short: 'Shows which npm packages an attacker could reach after compromising just one of them.',
+    result: 'In the demo data, body-parser exposes 1 package through dependencies, but 36 once shared publish rights are counted.',
+    desc: 'Maps npm dependencies and shared maintainer publish rights in HydraDB to show which packages a compromise could reach. Built for Hack Hydra 2026, Track 2A. The browser demo explores a recorded graph snapshot.',
+    tech: ['JavaScript', 'HydraDB', 'Graph Traversal', 'npm'],
+    link: 'https://sogoyalz.github.io/hydra-blast-radius/',
+    linkLabel: 'Snapshot demo',
+    github: 'https://github.com/sogoyalz/hydra-blast-radius',
+  },
+]
+
+// Smaller finished projects, listed under the selected work on /projects.
+export const moreProjects = [
+  {
+    id: 'movie-night',
+    title: 'Movie Night',
+    desc: 'Find a film, keep a private watchlist, and vote with friends on what to watch. Built with Next.js, TypeScript, and FastAPI.',
+    link: 'https://movie-night-sogoyalz.vercel.app/',
+    linkLabel: 'Live site',
+    github: 'https://github.com/sogoyalz/movie-night',
+  },
+  {
+    id: 'chapter-desk',
+    title: 'Chapter Desk',
+    desc: 'A Chrome extension that drafts searchable, editable chapters from a timed transcript, using a small language model that runs on your device.',
+    link: null,
+    github: 'https://github.com/sogoyalz/chapter-desk',
   },
 ]
 

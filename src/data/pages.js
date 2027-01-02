@@ -5,8 +5,8 @@ export const defaultDescription = 'Sourav Goyal is a computer science student at
 export const pages = {
   '/': ['Sourav Goyal — Software Engineer & CS Student', defaultDescription],
   '/about': ['About Sourav Goyal', 'Meet Sourav Goyal, a Texas Tech computer science student, mentor, and software builder.'],
-  '/skills': ['Skills — Sourav Goyal', 'Explore Sourav Goyal’s full-stack, data, open-source, browser-extension, and creative skills.'],
-  '/projects': ['Projects — Sourav Goyal', 'Selected software projects and public GitHub work by Sourav Goyal, including TickTangle, ThinkTrace, Faultline, and Doomscroll.'],
+  '/skills': ['Skills — Sourav Goyal', 'Explore Sourav Goyal’s C++, full-stack, data, open-source, browser-extension, and creative skills.'],
+  '/projects': ['Projects — Sourav Goyal', 'Selected software projects and public GitHub work by Sourav Goyal, including TickTangle, BlueChip, ThinkTrace, and Faultline.'],
   '/journey': ['Experience & Education — Sourav Goyal', 'Sourav Goyal’s experience in teaching, mentorship, product building, and computer science education.'],
   '/contact': ['Contact Sourav Goyal', 'Get in touch with Sourav Goyal about software engineering opportunities, projects, and collaboration.'],
 }
